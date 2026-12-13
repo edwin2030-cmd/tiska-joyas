@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel Tiska</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06302f">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--marfil:#faf6ef;--crema:#f2eadc;--arena:#e6d8bf;--verde:#0d5c5a;--verde-2:#0a4746;--verde-3:#06302f;--oro:#b8893b;--oro-2:#d9b56a;--tinta:#1d2523;--gris:#5f6866;--rojo:#b3261e;--naranja:#b45a1f;--ok:#1d7a4f;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--marfil);color:var(--tinta);font-family:Jost,system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;font-size:16px;color:var(--tinta)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.serif{font-family:"Cormorant Garamond",serif}
+
+/* acceso */
+.login{min-height:100dvh;display:grid;place-items:center;padding:16px;background:radial-gradient(700px 400px at 80% 0%,rgba(217,181,106,.25),transparent 60%),var(--verde-3)}
+.login form{background:var(--marfil);border-radius:24px;padding:36px 28px;width:min(360px,100%);display:grid;gap:14px;text-align:center}
+.login img{width:72px;height:72px;border-radius:50%;justify-self:center}
+.login h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;color:var(--verde-2)}
+.login input{padding:14px;border-radius:12px;border:1px solid var(--arena);text-align:center;letter-spacing:.4em;font-size:22px}
+.login small{color:var(--gris)}
+
+/* estructura */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100dvh}
+aside.lado{background:var(--verde-3);color:#cfdcd8;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100dvh}
+.marca{display:flex;align-items:center;gap:10px;padding:0 8px 20px}
+.marca img{width:40px;height:40px;border-radius:50%}
+.marca b{font-family:"Cormorant Garamond",serif;font-size:24px;color:#fff;font-weight:500;display:block;line-height:1}
+.marca small{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--oro-2)}
+.tab{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-align:left;transition:background .2s,color .2s;position:relative}
+.tab:hover{background:rgba(255,255,255,.06);color:#fff}
+.tab[aria-current="true"]{background:rgba(217,181,106,.16);color:#fff}
+.tab .bad{margin-left:auto;background:var(--oro-2);color:var(--verde-3);font-size:11px;font-weight:600;border-radius:9px;padding:1px 7px}
+.lado .abajo{margin-top:auto;display:grid;gap:4px;font-size:14px}
+main{padding:28px 32px 100px;min-width:0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.cab h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:40px;line-height:1;color:var(--verde-2)}
+.cab p{color:var(--gris);font-size:14px}
+.demo{background:#fff4dc;border:1px solid #edd6a3;color:#7a5513;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:20px}
+
+/* piezas */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;transition:background .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-v{background:var(--verde);color:#fff}.btn-v:hover{background:var(--verde-2)}
+.btn-o{background:linear-gradient(135deg,#c99a48,#e7c887 50%,#b8893b);color:#2b1f08}
+.btn-l{border:1px solid var(--arena);background:#fff}.btn-l:hover{border-color:var(--oro)}
+.btn-r{color:var(--rojo);border:1px solid #efc9c5;background:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid rgba(230,216,191,.8);border-radius:var(--r);padding:18px}
+.kpi small{color:var(--gris);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;color:var(--verde-2);line-height:1.1;margin-top:4px}
+.kpi span{font-size:13px;color:var(--gris)}
+.kpi.alerta b{color:var(--naranja)}
+.rejilla{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.caja{background:#fff;border:1px solid rgba(230,216,191,.8);border-radius:var(--r);padding:20px;min-width:0}
+.caja h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:23px;color:var(--verde-2);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.caja h2 a,.caja h2 button{font-family:Jost,sans-serif;font-size:13px;font-weight:500;color:var(--oro)}
+.barras{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:180px;padding-top:10px}
+.barra{display:grid;gap:6px;justify-items:center;align-self:stretch;grid-template-rows:1fr auto auto}
+.barra i{width:100%;max-width:46px;align-self:end;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--oro-2),var(--oro));min-height:3px;transition:height .6s}
+.barra small{font-size:11px;color:var(--gris)}
+.barra em{font-style:normal;font-size:11px;font-weight:600;color:var(--verde-2)}
+.lista{display:grid}
+.fila{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0e8d8}
+.fila:last-child{border:0}
+.fila img,.fila .ph{width:42px;height:42px;border-radius:10px;object-fit:cover;background:var(--crema);flex:none}
+.fila .t{flex:1;min-width:0}
+.fila .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila .t small{color:var(--gris)}
+.vacio{color:var(--gris);text-align:center;padding:24px;font-size:14px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.e-pendiente{background:#fff1d6;color:#8a5a00}.e-pagado{background:#e3f1ff;color:#1b5a96}.e-enviado{background:#ece6ff;color:#5b3fa6}.e-entregado{background:#e2f4ea;color:var(--ok)}.e-cancelado{background:#f6e2e0;color:var(--rojo)}
+.c-web{background:var(--crema);color:var(--verde-2)}.c-tienda{background:#e9f3f1;color:var(--verde)}
+.herr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.herr input[type=search],.herr select{padding:10px 14px;border-radius:999px;border:1px solid var(--arena);background:#fff;min-width:0}
+.herr input[type=search]{flex:1 1 220px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.filtro{padding:7px 14px;border-radius:999px;border:1px solid var(--arena);background:#fff;font-size:13px}
+.filtro[aria-pressed="true"]{background:var(--verde);color:#fff;border-color:var(--verde)}
+
+/* pedidos */
+.pedido{background:#fff;border:1px solid rgba(230,216,191,.8);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.pedido>summary{list-style:none;display:grid;grid-template-columns:80px 1fr auto auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer}
+.pedido>summary::-webkit-details-marker{display:none}
+.pedido .num{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--verde-2)}
+.pedido .quien b{display:block;font-weight:500}
+.pedido .quien small{color:var(--gris)}
+.pedido .tot{font-weight:600;color:var(--verde-2)}
+.pedido .det{padding:4px 18px 18px;display:grid;grid-template-columns:1.3fr 1fr;gap:18px;border-top:1px solid #f0e8d8}
+.pedido table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.pedido td{padding:6px 0;border-bottom:1px dashed #eee3cf}
+.pedido td:last-child{text-align:right}
+.dato{font-size:14px;margin-top:10px}
+.dato small{display:block;color:var(--gris);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+select.estado{padding:9px 12px;border-radius:10px;border:1px solid var(--arena);background:#fff}
+
+/* inventario */
+.tabla{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid rgba(230,216,191,.8)}
+.tabla th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:500;padding:12px;background:#fcf9f3;border-bottom:1px solid var(--arena)}
+.tabla td{padding:10px 12px;border-bottom:1px solid #f0e8d8;vertical-align:middle}
+.tabla tr:last-child td{border:0}
+.tabla img,.tabla .ph{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--crema);display:block}
+.tabla .nom b{font-weight:500;display:block}
+.tabla .nom small{color:var(--gris)}
+.st{display:flex;align-items:center;gap:6px}
+.st button{width:30px;height:30px;border-radius:50%;border:1px solid var(--arena);background:#fff;font-size:16px}
+.st b{min-width:34px;text-align:center;font-size:16px}
+.st [data-entrada]{white-space:nowrap}
+.st b.bajo{color:var(--naranja)}.st b.cero{color:var(--rojo)}
+.inactivo{opacity:.5}
+.tabla-scroll{overflow-x:auto;border-radius:var(--r)}
+
+/* vender */
+.pos{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.cat-pos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pp{background:#fff;border:1px solid rgba(230,216,191,.8);border-radius:14px;overflow:hidden;text-align:left;transition:border-color .2s,transform .12s}
+.pp:hover{border-color:var(--oro)}.pp:active{transform:scale(.97)}
+.pp img,.pp .ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--crema)}
+.pp div{padding:8px 10px}
+.pp b{display:block;font-size:13px;font-weight:500;line-height:1.2}
+.pp small{color:var(--gris);font-size:12px}
+.pp:disabled{opacity:.4}
+.ticket{position:sticky;top:20px}
+.ticket .tot{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.ticket .tot.g{font-size:22px;font-weight:600;color:var(--verde-2);border-top:1px solid var(--arena);padding-top:10px;margin-top:6px}
+.campo{display:grid;gap:5px;font-size:13px;color:var(--gris);margin-top:10px}
+.campo input,.campo select,.campo textarea{padding:11px 12px;border-radius:10px;border:1px solid var(--arena);background:#fff;width:100%}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ventana */
+.velo{position:fixed;inset:0;background:rgba(6,30,29,.5);z-index:50;display:none;place-items:center;padding:16px}
+.velo.ver{display:grid}
+.ventana{background:var(--marfil);border-radius:22px;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:26px}
+.ventana h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;color:var(--verde-2);margin-bottom:6px}
+.foto-prev{display:flex;gap:12px;align-items:center;margin-top:10px}
+.foto-prev img,.foto-prev .ph{width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--crema)}
+.check{display:flex!important;align-items:center;gap:8px;grid-template-columns:none!important;color:var(--tinta)!important;font-size:15px!important}
+.check input{width:auto!important;accent-color:var(--verde)}
+.recibo{font-size:14px}
+.recibo .fin{text-align:center;color:var(--gris);margin-top:12px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--verde-3);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:all .3s;z-index:70;pointer-events:none}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.rejilla,.pos{grid-template-columns:1fr}.ticket{position:static}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  aside.lado{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40;overflow-x:auto;gap:2px;scrollbar-width:none}
+  aside.lado::-webkit-scrollbar{display:none}
+  .marca,.lado .abajo{display:none}
+  .tab{flex-direction:column;gap:2px;font-size:11px;padding:7px 10px;flex:none;min-width:68px;text-align:center}
+  .tab .bad{position:absolute;top:2px;right:6px;margin:0}
+  main{padding:20px 16px 110px}
+  .cab h1{font-size:32px}
+  .pedido>summary{grid-template-columns:1fr auto;gap:6px 12px}
+  .pedido .quien{grid-column:1/-1;order:3}
+  .pedido .det{grid-template-columns:1fr}
+  .tabla .ocultar{display:none}
+  .tabla td{padding:8px 6px}.tabla .nom b{font-size:14px}
+  .st{flex-wrap:wrap;gap:4px}
+}
+@media print{
+  body *{visibility:hidden}
+  #ventana, #ventana *{visibility:visible}
+  #ventana{position:absolute;inset:0;max-height:none}
+  .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form id="formLogin">
+    <img src="img/logo.jpg" alt="Tiska">
+    <h1>Panel Tiska</h1>
+    <small>Inventario, pedidos y ventas</small>
+    <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="current-password" aria-label="PIN">
+    <button class="btn btn-v" style="padding:14px">Entrar</button>
+    <small id="loginError" style="color:var(--rojo)"></small>
+    <small>Demostración: PIN <b>1234</b></small>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="lado">
+    <div class="marca"><img src="img/logo.jpg" alt=""><div><b>Tiska</b><small>Panel</small></div></div>
+    <nav id="tabs" style="display:contents"></nav>
+    <div class="abajo">
+      <a class="tab" href="index.html" target="_blank">↗ Ver la tienda</a>
+      <button class="tab" id="salir">⎋ Salir</button>
+    </div>
+  </aside>
+  <main id="vista"></main>
+</div>
+
+<div class="velo" id="velo"><div class="ventana" id="ventana"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="tienda-datos.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dinero = n => "$" + Number(n||0).toFixed(2);
+const fecha = iso => new Date(iso).toLocaleString("es-PA",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const dia = iso => new Date(iso).toLocaleDateString("es-PA",{weekday:"short",day:"numeric"});
+const mismoDia = (a,b) => a.toDateString() === b.toDateString();
+const foto = (p, cls="") => p && p.img ? `<img src="${esc(p.img)}" alt="" class="${cls}" loading="lazy">` : `<div class="ph ${cls}"></div>`;
+const db = () => TISKA.db;
+const CATS = ["Collares","Pulseras","Aretes","Anillos","Relojes","Para él"];
+let vista = "resumen", filtroPed = "activos", buscaPed = "", buscaInv = "", soloBajo = false, ticket = {}, buscaPos = "";
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("ver");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("ver"),2200)}
+
+/* ---------- acceso ---------- */
+function entrar(){ $("#login").hidden = true; $("#app").hidden = false; pintar(); }
+$("#formLogin").onsubmit = e => {
+  e.preventDefault();
+  if($("#pin").value === db().ajustes.pin){ try{sessionStorage.setItem("tiska-panel","ok")}catch(e){} entrar(); }
+  else { $("#loginError").textContent = "PIN incorrecto"; $("#pin").value = ""; }
+};
+$("#salir").onclick = () => { try{sessionStorage.removeItem("tiska-panel")}catch(e){} location.reload(); };
+
+/* ---------- menú ---------- */
+const TABS = [
+  ["resumen","◈","Resumen"],["pedidos","▤","Pedidos"],["vender","＋","Vender"],
+  ["inventario","▦","Inventario"],["movimientos","⇅","Movimientos"],["mayoristas","✦","Mayoristas"],["ajustes","⚙","Ajustes"]
+];
+function pintarTabs(){
+  const pend = db().pedidos.filter(p=>p.estado==="pendiente").length;
+  const bajo = TISKA.productosTienda().filter(p=>p.stock!==null && p.stock<=db().ajustes.stockBajo).length;
+  const may = db().solicitudes.filter(s=>!s.atendida).length;
+  const bad = {pedidos:pend, inventario:bajo, mayoristas:may};
+  $("#tabs").innerHTML = TABS.map(([k,i,t])=>`<button class="tab" data-tab="${k}" aria-current="${vista===k}"><span>${i}</span>${t}${bad[k]?`<span class="bad">${bad[k]}</span>`:""}</button>`).join("");
+}
+function pintar(){ pintarTabs(); VISTAS[vista](); }
+document.addEventListener("click", e => { const t = e.target.closest("[data-tab]"); if(t){ vista = t.dataset.tab; pintar(); scrollTo(0,0); } });
+TISKA.alCambiar(() => { if(!$("#app").hidden && !$("#velo").classList.contains("ver")) pintar(); });
+
+const aviso = `<div class="demo">Modo demostración: los datos se guardan en este navegador. Al activar la tienda en línea se conectan a una base de datos para recibir los pedidos desde cualquier celular.</div>`;
+
+/* ---------- cálculos ---------- */
+function ganancia(p){ return p.total - p.items.reduce((s,it)=>s+(it.costo||0)*it.cant,0); }
+function ventasEntre(desde, hasta){ return TISKA.ventasValidas().filter(p=>{const f=new Date(p.fecha);return f>=desde && f<hasta}); }
+
+/* ---------- RESUMEN ---------- */
+function vResumen(){
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const manana = new Date(hoy); manana.setDate(hoy.getDate()+1);
+  const mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  const vHoy = ventasEntre(hoy, manana), vMes = ventasEntre(mes, manana);
+  const suma = a => a.reduce((s,p)=>s+p.total,0);
+  const pend = db().pedidos.filter(p=>p.estado==="pendiente");
+  const prods = TISKA.productosTienda();
+  const bajos = prods.filter(p=>p.stock!==null && p.stock<=db().ajustes.stockBajo).sort((a,b)=>a.stock-b.stock);
+  const valorInv = prods.reduce((s,p)=>s+(p.stock||0)*(p.costo||0),0);
+  const dias = [...Array(7)].map((_,i)=>{const d=new Date(hoy);d.setDate(hoy.getDate()-6+i);const h=new Date(d);h.setDate(d.getDate()+1);return {d,t:suma(ventasEntre(d,h))}});
+  const max = Math.max(1,...dias.map(x=>x.t));
+  const top = {}; vMes.forEach(p=>p.items.forEach(it=>{top[it.id]=top[it.id]||{n:0,nombre:it.nombre,id:it.id};top[it.id].n+=it.cant}));
+  const topL = Object.values(top).sort((a,b)=>b.n-a.n).slice(0,5);
+  $("#vista").innerHTML = `
+    <div class="cab"><div><h1>Hola, Tiska ✨</h1><p>${new Date().toLocaleDateString("es-PA",{weekday:"long",day:"numeric",month:"long"})}</p></div>
+    <button class="btn btn-o" data-tab="vender">＋ Registrar venta en tienda</button></div>
+    ${aviso}
+    <div class="kpis">
+      <div class="kpi"><small>Ventas de hoy</small><b>${dinero(suma(vHoy))}</b><span>${vHoy.length} venta${vHoy.length===1?"":"s"}</span></div>
+      <div class="kpi"><small>Ventas del mes</small><b>${dinero(suma(vMes))}</b><span>Ganancia aprox. ${dinero(vMes.reduce((s,p)=>s+ganancia(p),0))}</span></div>
+      <div class="kpi ${pend.length?"alerta":""}"><small>Pedidos por confirmar</small><b>${pend.length}</b><span>${dinero(suma(pend))} en espera</span></div>
+      <div class="kpi ${bajos.length?"alerta":""}"><small>Inventario</small><b>${prods.reduce((s,p)=>s+(p.stock||0),0)}</b><span>piezas · costo ${dinero(valorInv)}</span></div>
+    </div>
+    <div class="rejilla">
+      <div class="caja"><h2>Ventas de los últimos 7 días</h2>
+        <div class="barras">${dias.map(x=>`<div class="barra"><i style="height:${x.t/max*100}%"></i><em>${x.t?dinero(x.t).replace(".00",""):""}</em><small>${dia(x.d)}</small></div>`).join("")}</div>
+      </div>
+      <div class="caja"><h2>Pedidos por confirmar <button data-tab="pedidos">Ver todos</button></h2>
+        <div class="lista">${pend.slice(0,5).map(p=>`<div class="fila"><div class="t"><b>#${p.id} · ${esc(p.cliente.nombre)}</b><small>${fecha(p.fecha)} · ${esc(TISKA.ENTREGAS[p.entrega.tipo])}</small></div><b>${dinero(p.total)}</b></div>`).join("")||`<p class="vacio">No hay pedidos pendientes 🎉</p>`}</div>
+      </div>
+      <div class="caja"><h2>Se están acabando <button data-tab="inventario" data-bajo>Ver inventario</button></h2>
+        <div class="lista">${bajos.slice(0,6).map(p=>`<div class="fila">${foto(p)}<div class="t"><b>${esc(p.nombre)}</b><small>${esc(p.cat)}</small></div><span class="chip ${p.stock===0?"e-cancelado":"e-pendiente"}">${p.stock===0?"Agotado":"Quedan "+p.stock}</span></div>`).join("")||`<p class="vacio">Todo con buena existencia</p>`}</div>
+      </div>
+      <div class="caja"><h2>Más vendidos del mes</h2>
+        <div class="lista">${topL.map((x,i)=>`<div class="fila">${foto(TISKA.producto(x.id))}<div class="t"><b>${i+1}. ${esc(x.nombre)}</b></div><b>${x.n} ud.</b></div>`).join("")||`<p class="vacio">Aún no hay ventas este mes</p>`}</div>
+      </div>
+    </div>`;
+  const b = $("[data-bajo]"); if(b) b.addEventListener("click",()=>{soloBajo=true});
+}
+
+/* ---------- PEDIDOS ---------- */
+function vPedidos(){
+  const F = {activos:"Por atender",pendiente:"Pendientes",pagado:"Pagados",enviado:"Enviados",entregado:"Entregados",cancelado:"Cancelados",todos:"Todos"};
+  const q = buscaPed.toLowerCase();
+  const lista = db().pedidos.filter(p => (filtroPed==="todos" || (filtroPed==="activos" ? ["pendiente","pagado","enviado"].includes(p.estado) : p.estado===filtroPed))
+    && (!q || (`#${p.id} ${p.cliente.nombre||""} ${p.cliente.telefono||""}`).toLowerCase().includes(q)));
+  $("#vista").innerHTML = `
+    <div class="cab"><div><h1>Pedidos</h1><p>Pedidos de la tienda en línea y ventas en el local</p></div>
+    <button class="btn btn-l" id="csvPed">⇩ Exportar Excel (CSV)</button></div>
+    <div class="herr"><div class="filtros">${Object.entries(F).map(([k,t])=>`<button class="filtro" data-fp="${k}" aria-pressed="${filtroPed===k}">${t}</button>`).join("")}</div>
+    <input type="search" id="bp" placeholder="Buscar # o cliente" value="${esc(buscaPed)}"></div>
+    ${lista.map(p=>`
+      <details class="pedido">
+        <summary><span class="num">#${p.id}</span>
+          <span class="quien"><b>${esc(p.cliente.nombre||"Cliente en tienda")}</b><small>${fecha(p.fecha)} · <span class="chip c-${p.canal}">${p.canal==="web"?"En línea":"Tienda"}</span> · ${esc(TISKA.PAGOS[p.pago]||p.pago)}</small></span>
+          <span class="tot">${dinero(p.total)}</span><span class="chip e-${p.estado}">${p.estado}</span></summary>
+        <div class="det">
+          <div><table>${p.items.map(it=>`<tr><td>${it.cant} × ${esc(it.nombre)}</td><td>${dinero(it.precio*it.cant)}</td></tr>`).join("")}
+            ${p.desc?`<tr><td>Descuento ${p.pct}%</td><td>−${dinero(p.desc)}</td></tr>`:""}<tr><td><b>Total</b></td><td><b>${dinero(p.total)}</b></td></tr></table>
+            ${p.nota?`<div class="dato"><small>Nota</small>${esc(p.nota)}</div>`:""}</div>
+          <div>
+            ${p.cliente.telefono?`<div class="dato"><small>Cliente</small>${esc(p.cliente.nombre)} · ${esc(p.cliente.telefono)}</div>`:""}
+            <div class="dato"><small>Entrega</small>${esc(TISKA.ENTREGAS[p.entrega.tipo]||"En tienda")}${p.entrega.direccion?`<br>${esc(p.entrega.direccion)}`:""}</div>
+            <div class="dato"><small>Estado</small>
+              <select class="estado" data-estado="${p.id}" ${p.estado==="cancelado"?"disabled":""}>${TISKA.ESTADOS.map(s=>`<option ${s===p.estado?"selected":""}>${s}</option>`).join("")}</select></div>
+            <div class="acc">
+              ${p.cliente.telefono?`<a class="btn btn-l" target="_blank" rel="noopener" href="https://wa.me/507${esc(p.cliente.telefono.replace(/\D/g,"").slice(-8))}?text=${encodeURIComponent(`Hola ${p.cliente.nombre}, te escribimos de Tiska por tu pedido #${p.id} (${dinero(p.total)}).`)}">Escribir al cliente</a>`:""}
+              <button class="btn btn-l" data-recibo="${p.id}">Ver recibo</button>
+            </div>
+          </div>
+        </div>
+      </details>`).join("") || `<div class="caja"><p class="vacio">No hay pedidos aquí todavía.<br>Haz una compra de prueba en la tienda y aparecerá en este lugar.</p></div>`}`;
+  $("#bp").oninput = e => { buscaPed = e.target.value; const pos=e.target.selectionStart; vPedidos(); const n=$("#bp"); n.focus(); n.setSelectionRange(pos,pos); };
+  $("#csvPed").onclick = () => csv("pedidos-tiska.csv", [["Pedido","Fecha","Canal","Cliente","Teléfono","Entrega","Dirección","Pago","Productos","Subtotal","Descuento","Total","Estado"],
+    ...db().pedidos.map(p=>[p.id,new Date(p.fecha).toLocaleString("es-PA"),p.canal,p.cliente.nombre||"",p.cliente.telefono||"",TISKA.ENTREGAS[p.entrega.tipo]||"",p.entrega.direccion||"",TISKA.PAGOS[p.pago]||p.pago,p.items.map(i=>i.cant+" x "+i.nombre).join(" | "),p.sub,p.desc,p.total,p.estado])]);
+}
+document.addEventListener("click", e => { const f = e.target.closest("[data-fp]"); if(f){ filtroPed = f.dataset.fp; vPedidos(); } });
+document.addEventListener("change", e => {
+  const s = e.target.closest("[data-estado]"); if(!s) return;
+  if(s.value==="cancelado" && !confirm(`¿Cancelar el pedido #${s.dataset.estado}? Las piezas vuelven al inventario.`)){ vPedidos(); return; }
+  if(TISKA.cambiarEstado(s.dataset.estado, s.value)){ toast(`Pedido #${s.dataset.estado}: ${s.value}`); pintar(); }
+});
+document.addEventListener("click", e => { const r = e.target.closest("[data-recibo]"); if(r) recibo(db().pedidos.find(p=>p.id==r.dataset.recibo)); });
+
+function recibo(p){
+  abrirVentana(`<div class="recibo">
+    <div style="text-align:center"><img src="img/logo.jpg" alt="" style="width:64px;height:64px;border-radius:50%;margin:0 auto"><h2>Tiska Joyas</h2><small style="color:var(--gris)">Colón 2000 Duty Free · Colón, Panamá</small></div>
+    <div class="dato"><small>Recibo</small>#${p.id} · ${new Date(p.fecha).toLocaleString("es-PA")}</div>
+    ${p.cliente.nombre?`<div class="dato"><small>Cliente</small>${esc(p.cliente.nombre)} ${esc(p.cliente.telefono||"")}</div>`:""}
+    <table style="width:100%;border-collapse:collapse;margin-top:12px">${p.items.map(it=>`<tr><td style="padding:6px 0;border-bottom:1px dashed #e6d8bf">${it.cant} × ${esc(it.nombre)}</td><td style="text-align:right">${dinero(it.precio*it.cant)}</td></tr>`).join("")}
+    <tr><td style="padding-top:8px">Subtotal</td><td style="text-align:right">${dinero(p.sub)}</td></tr>
+    ${p.desc?`<tr><td>Descuento ${p.pct}%</td><td style="text-align:right">−${dinero(p.desc)}</td></tr>`:""}
+    <tr><td><b>Total</b></td><td style="text-align:right"><b>${dinero(p.total)}</b></td></tr></table>
+    <div class="dato"><small>Pago</small>${esc(TISKA.PAGOS[p.pago]||p.pago)}</div>
+    <p class="fin">¡Gracias por tu compra! ✨ @tiska_panama</p>
+    <div class="acc no-print" style="justify-content:center"><button class="btn btn-v" onclick="print()">Imprimir</button><button class="btn btn-l" data-cerrar>Cerrar</button></div></div>`);
+}
+
+/* ---------- VENDER (punto de venta) ---------- */
+function vVender(){
+  const q = buscaPos.toLowerCase();
+  const prods = db().productos.filter(p=>p.activo && !p.borrado && (!q || (p.nombre+" "+p.cat).toLowerCase().includes(q)));
+  const items = Object.entries(ticket).map(([id,cant])=>({id:+id,cant}));
+  const c = TISKA.calcular(items);
+  $("#vista").innerHTML = `
+    <div class="cab"><div><h1>Vender en tienda</h1><p>Toca las piezas para agregarlas. El inventario se descuenta al cobrar.</p></div></div>
+    <div class="pos">
+      <div><div class="herr"><input type="search" id="bpos" placeholder="Buscar pieza…" value="${esc(buscaPos)}"></div>
+        <div class="cat-pos">${prods.map(p=>{const d=TISKA.disponible(p);return `<button class="pp" data-pos="${p.id}" ${d===0||(ticket[p.id]||0)>=d?"disabled":""}>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:`<div class="ph" style="display:grid;place-items:center;font-family:'Cormorant Garamond';font-size:22px;color:var(--verde)">Gift</div>`}<div><b>${esc(p.nombre)}</b><small>${dinero(p.precio)} · ${d===Infinity?"∞":d+" disp."}</small></div></button>`}).join("")}</div></div>
+      <div class="caja ticket"><h2>Venta actual ${items.length?`<button id="vaciar">Vaciar</button>`:""}</h2>
+        <div class="lista">${items.map(({id,cant})=>{const p=TISKA.producto(id);return `<div class="fila">${foto(p)}<div class="t"><b>${esc(p.nombre)}</b><small>${dinero(p.precio)}</small></div><div class="st"><button data-tmenos="${id}">−</button><b>${cant}</b><button data-pos="${id}" ${cant>=TISKA.disponible(p)?"disabled":""}>+</button></div></div>`}).join("")||`<p class="vacio">Toca una pieza para empezar</p>`}</div>
+        <div style="margin-top:10px"><div class="tot"><span>Subtotal</span><span>${dinero(c.sub)}</span></div>
+        ${c.pct?`<div class="tot" style="color:var(--verde)"><span>Descuento ${c.pct}%</span><span>−${dinero(c.desc)}</span></div>`:""}
+        <div class="tot g"><span>Total</span><span>${dinero(c.total)}</span></div></div>
+        <label class="campo">Forma de pago<select id="posPago">${Object.entries(TISKA.PAGOS).map(([k,t])=>`<option value="${k}" ${k==="efectivo"?"selected":""}>${t}</option>`).join("")}</select></label>
+        <div class="dos"><label class="campo">Cliente (opcional)<input id="posNom" placeholder="Nombre"></label><label class="campo">Celular<input id="posTel" inputmode="tel" placeholder="Opcional"></label></div>
+        <button class="btn btn-o" id="cobrar" style="width:100%;margin-top:14px;padding:14px" ${items.length?"":"disabled"}>Cobrar ${dinero(c.total)}</button>
+      </div>
+    </div>`;
+  $("#bpos").oninput = e => { buscaPos = e.target.value; const pos=e.target.selectionStart; vVender(); const n=$("#bpos"); n.focus(); n.setSelectionRange(pos,pos); };
+  const v = $("#vaciar"); if(v) v.onclick = () => { ticket = {}; vVender(); };
+  $("#cobrar").onclick = () => {
+    const r = TISKA.crearPedido({items, canal:"tienda", pago:$("#posPago").value, cliente:{nombre:$("#posNom").value.trim(), telefono:$("#posTel").value.trim()}, entrega:{tipo:"retiro"}});
+    if(!r.ok){ toast(r.error); return; }
+    ticket = {}; pintar(); toast(`Venta #${r.pedido.id} registrada`); recibo(r.pedido);
+  };
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-pos]"); if(a){ const p = TISKA.producto(a.dataset.pos); if((ticket[p.id]||0) < TISKA.disponible(p)){ ticket[p.id]=(ticket[p.id]||0)+1; vVender(); } }
+  const m = e.target.closest("[data-tmenos]"); if(m){ const id=m.dataset.tmenos; if(--ticket[id]<=0) delete ticket[id]; vVender(); }
+});
+
+/* ---------- INVENTARIO ---------- */
+function vInventario(){
+  const q = buscaInv.toLowerCase(), bajo = db().ajustes.stockBajo;
+  const prods = db().productos.filter(p=>!p.borrado && !TISKA.esGift(p) && (!q || (p.nombre+" "+p.cat).toLowerCase().includes(q)) && (!soloBajo || p.stock<=bajo));
+  const todos = TISKA.productosTienda();
+  $("#vista").innerHTML = `
+    <div class="cab"><div><h1>Inventario</h1><p>${todos.length} productos · ${todos.reduce((s,p)=>s+(p.stock||0),0)} piezas · valor de venta ${dinero(todos.reduce((s,p)=>s+(p.stock||0)*p.precio,0))}</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-l" id="csvInv">⇩ Exportar</button><button class="btn btn-o" id="nuevo">＋ Nuevo producto</button></div></div>
+    <div class="herr"><input type="search" id="bi" placeholder="Buscar producto…" value="${esc(buscaInv)}">
+      <button class="filtro" id="fBajo" aria-pressed="${soloBajo}">Solo existencia baja (≤ ${bajo})</button></div>
+    <div class="tabla-scroll"><table class="tabla">
+      <thead><tr><th></th><th>Producto</th><th class="ocultar">Precio</th><th class="ocultar">Costo</th><th>Existencia</th><th class="ocultar">En tienda</th><th></th></tr></thead>
+      <tbody>${prods.map(p=>`<tr class="${p.activo?"":"inactivo"}">
+        <td>${foto(p)}</td>
+        <td class="nom"><b>${esc(p.nombre)}</b><small>${esc(p.cat)}${p.col?" · Queen Mom":""}</small></td>
+        <td class="ocultar">${dinero(p.precio)}</td><td class="ocultar">${dinero(p.costo)}</td>
+        <td><div class="st"><button data-aj="${p.id}" data-d="-1" aria-label="Restar">−</button><b class="${p.stock===0?"cero":p.stock<=bajo?"bajo":""}">${p.stock}</b><button data-aj="${p.id}" data-d="1" aria-label="Sumar">+</button><button data-entrada="${p.id}" title="Entrada de mercancía" aria-label="Entrada de mercancía" style="width:auto;padding:0 10px;border-radius:999px;font-size:12px">+ Entrada</button></div></td>
+        <td class="ocultar"><label class="check"><input type="checkbox" data-activo="${p.id}" ${p.activo?"checked":""}> Visible</label></td>
+        <td><button class="btn btn-l" data-editar="${p.id}">Editar</button></td></tr>`).join("") || `<tr><td colspan="7" class="vacio">Sin resultados</td></tr>`}</tbody>
+    </table></div>`;
+  $("#bi").oninput = e => { buscaInv = e.target.value; const pos=e.target.selectionStart; vInventario(); const n=$("#bi"); n.focus(); n.setSelectionRange(pos,pos); };
+  $("#fBajo").onclick = () => { soloBajo = !soloBajo; vInventario(); };
+  $("#nuevo").onclick = () => editar(null);
+  $("#csvInv").onclick = () => csv("inventario-tiska.csv", [["ID","Producto","Categoría","Precio","Costo","Existencia","Visible"],
+    ...db().productos.filter(p=>!p.borrado && !TISKA.esGift(p)).map(p=>[p.id,p.nombre,p.cat,p.precio,p.costo,p.stock,p.activo?"Sí":"No"])]);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-aj]"); if(a){ TISKA.ajustarStock(a.dataset.aj, +a.dataset.d, +a.dataset.d>0?"Ajuste (+)":"Ajuste (−)"); pintar(); }
+  const en = e.target.closest("[data-entrada]"); if(en) entrada(TISKA.producto(en.dataset.entrada));
+  const ed = e.target.closest("[data-editar]"); if(ed) editar(TISKA.producto(ed.dataset.editar));
+  if(e.target.closest("[data-cerrar]")) cerrarVentana();
+});
+document.addEventListener("change", e => {
+  const c = e.target.closest("[data-activo]"); if(!c) return;
+  TISKA.guardarProducto({id:+c.dataset.activo, activo:c.checked}); toast(c.checked?"Visible en la tienda":"Oculto de la tienda"); pintar();
+});
+
+function entrada(p){
+  abrirVentana(`<h2>Entrada de mercancía</h2><p style="color:var(--gris)">${esc(p.nombre)} · hay ${p.stock}</p>
+    <form id="fEnt"><label class="campo">¿Cuántas piezas llegaron?<input name="cant" type="number" min="1" step="1" required autofocus></label>
+    <label class="campo">Nota (opcional)<input name="nota" placeholder="Proveedor, factura…"></label>
+    <div class="acc"><button class="btn btn-v">Sumar al inventario</button><button type="button" class="btn btn-l" data-cerrar>Cancelar</button></div></form>`);
+  $("#fEnt").onsubmit = ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+    TISKA.ajustarStock(p.id, Math.max(1, parseInt(d.cant)||0), "Entrada de mercancía" + (d.nota?` (${d.nota})`:"")); cerrarVentana(); toast("Inventario actualizado"); pintar(); };
+}
+
+function editar(p){
+  const n = !p; p = p || {nombre:"",cat:"Collares",det:"",precio:"",costo:"",stock:0,tag:"",img:"",col:false,activo:true};
+  let img = p.img;
+  abrirVentana(`<h2>${n?"Nuevo producto":"Editar producto"}</h2>
+    <form id="fProd">
+      <div class="foto-prev"><span id="prev">${img?`<img src="${esc(img)}" alt="">`:`<div class="ph"></div>`}</span>
+        <label class="btn btn-l" style="cursor:pointer">Subir foto<input type="file" accept="image/*" id="fFoto" hidden></label></div>
+      <label class="campo">Nombre<input name="nombre" required value="${esc(p.nombre)}"></label>
+      <div class="dos"><label class="campo">Categoría<select name="cat">${CATS.map(c=>`<option ${c===p.cat?"selected":""}>${c}</option>`).join("")}</select></label>
+      <label class="campo">Etiqueta (opcional)<input name="tag" placeholder="Nuevo, Favorito…" value="${esc(p.tag)}"></label></div>
+      <label class="campo">Descripción<textarea name="det" rows="2">${esc(p.det)}</textarea></label>
+      <div class="dos"><label class="campo">Precio de venta ($)<input name="precio" type="number" min="0" step="0.01" required value="${p.precio}"></label>
+      <label class="campo">Costo ($)<input name="costo" type="number" min="0" step="0.01" value="${p.costo}"></label></div>
+      <label class="campo">Existencia (piezas)<input name="stock" type="number" min="0" step="1" value="${p.stock}"></label>
+      <label class="campo check"><input type="checkbox" name="col" ${p.col?"checked":""}> Parte de la colección Queen Mom</label>
+      <label class="campo check"><input type="checkbox" name="activo" ${p.activo?"checked":""}> Visible en la tienda</label>
+      <div class="acc"><button class="btn btn-v">Guardar</button><button type="button" class="btn btn-l" data-cerrar>Cancelar</button>
+      ${n?"":`<button type="button" class="btn btn-r" id="borrar" style="margin-left:auto">Eliminar</button>`}</div>
+    </form>`);
+  $("#fFoto").onchange = ev => { const f = ev.target.files[0]; if(!f) return; achicar(f, 700).then(u => { img = u; $("#prev").innerHTML = `<img src="${u}" alt="">`; }); };
+  $("#fProd").onsubmit = ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+    const datos = {nombre:d.nombre.trim(), cat:d.cat, tag:d.tag.trim(), det:d.det.trim(), precio:+d.precio||0, costo:+d.costo||0, stock:Math.max(0,parseInt(d.stock)||0), col:!!d.col, activo:!!d.activo, img};
+    if(!n) datos.id = p.id;
+    if(TISKA.guardarProducto(datos)){ cerrarVentana(); toast(n?"Producto creado":"Cambios guardados"); pintar(); }
+    else toast("No hay espacio: usa una foto más pequeña");
+  };
+  const b = $("#borrar"); if(b) b.onclick = () => { if(confirm(`¿Eliminar "${p.nombre}" de la tienda?`)){ TISKA.borrarProducto(p.id); cerrarVentana(); toast("Producto eliminado"); pintar(); } };
+}
+function achicar(file, max){
+  return new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
+    const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement("canvas");
+    c.width = Math.round(im.width*k); c.height = Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    res(c.toDataURL("image/jpeg", .82)); }; im.src = r.result; }; r.readAsDataURL(file); });
+}
+
+/* ---------- MOVIMIENTOS ---------- */
+function vMovimientos(){
+  const m = db().movimientos.slice(0,300);
+  $("#vista").innerHTML = `<div class="cab"><div><h1>Movimientos</h1><p>Cada entrada y salida de inventario queda anotada</p></div></div>
+    <div class="tabla-scroll"><table class="tabla"><thead><tr><th>Fecha</th><th>Producto</th><th>Cambio</th><th>Quedan</th><th class="ocultar">Motivo</th></tr></thead>
+    <tbody>${m.map(x=>`<tr><td>${fecha(x.fecha)}</td><td class="nom"><b>${esc(x.nombre)}</b><small class="ocultar-no">${esc(x.motivo)} ${esc(x.ref)}</small></td>
+      <td><b style="color:${x.cambio>0?"var(--ok)":"var(--rojo)"}">${x.cambio>0?"+":""}${x.cambio}</b></td><td>${x.queda}</td><td class="ocultar">${esc(x.motivo)} ${esc(x.ref)}</td></tr>`).join("")||`<tr><td colspan="5" class="vacio">Aún no hay movimientos</td></tr>`}</tbody></table></div>`;
+}
+
+/* ---------- MAYORISTAS ---------- */
+function vMayoristas(){
+  const s = db().solicitudes;
+  $("#vista").innerHTML = `<div class="cab"><div><h1>Mayoristas</h1><p>Personas que pidieron la lista de precios al por mayor</p></div></div>
+    ${s.map((x,i)=>`<div class="caja" style="margin-bottom:10px;${x.atendida?"opacity:.6":""}"><div class="fila" style="border:0;padding:0;flex-wrap:wrap">
+      <div class="t"><b>${esc(x.nombre)} · ${esc(x.lugar)}</b><small>${fecha(x.fecha)} · Interés: ${esc(x.interes)} · ${esc(x.telefono)}</small></div>
+      <a class="btn btn-l" target="_blank" rel="noopener" href="https://wa.me/507${esc(String(x.telefono).replace(/\D/g,"").slice(-8))}?text=${encodeURIComponent(`Hola ${x.nombre}, te escribimos de Tiska con la lista de precios al por mayor ✨`)}">Escribir</a>
+      <label class="check"><input type="checkbox" data-sol="${i}" ${x.atendida?"checked":""}> Atendida</label></div></div>`).join("")||`<div class="caja"><p class="vacio">Todavía no hay solicitudes</p></div>`}`;
+}
+document.addEventListener("change", e => { const c = e.target.closest("[data-sol]"); if(c){ db().solicitudes[c.dataset.sol].atendida = c.checked; TISKA.guardar(); pintar(); } });
+
+/* ---------- AJUSTES ---------- */
+function vAjustes(){
+  const a = db().ajustes;
+  $("#vista").innerHTML = `<div class="cab"><div><h1>Ajustes</h1></div></div>
+    <div class="rejilla">
+      <form class="caja" id="fAj"><h2>Tienda</h2>
+        <label class="campo">Avisar cuando queden (piezas o menos)<input name="stockBajo" type="number" min="0" value="${a.stockBajo}"></label>
+        <label class="campo">PIN del panel<input name="pin" inputmode="numeric" minlength="4" maxlength="8" value="${esc(a.pin)}"></label>
+        <div class="acc"><button class="btn btn-v">Guardar</button></div></form>
+      <div class="caja"><h2>Datos</h2>
+        <p style="color:var(--gris);font-size:14px">Descarga tus ventas e inventario para abrirlos en Excel.</p>
+        <div class="acc"><button class="btn btn-l" id="aPed">⇩ Ventas y pedidos</button><button class="btn btn-l" id="aInv">⇩ Inventario</button></div>
+        <h2 style="margin-top:22px">Demostración</h2>
+        <p style="color:var(--gris);font-size:14px">Borra pedidos y movimientos y vuelve a los productos de ejemplo.</p>
+        <div class="acc"><button class="btn btn-r" id="reiniciar">Reiniciar datos de prueba</button></div></div>
+    </div>`;
+  $("#fAj").onsubmit = ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+    if(String(d.pin).length < 4){ toast("El PIN debe tener al menos 4 números"); return; }
+    a.stockBajo = Math.max(0, parseInt(d.stockBajo)||0); a.pin = String(d.pin); TISKA.guardar(); toast("Ajustes guardados"); pintar(); };
+  $("#aPed").onclick = () => { vista="pedidos"; pintar(); $("#csvPed").click(); };
+  $("#aInv").onclick = () => { vista="inventario"; pintar(); $("#csvInv").click(); };
+  $("#reiniciar").onclick = () => { if(confirm("¿Borrar todos los pedidos y movimientos de prueba?")){ TISKA.reiniciar(); toast("Datos reiniciados"); pintar(); } };
+}
+
+/* ---------- utilidades ---------- */
+function abrirVentana(html){ $("#ventana").innerHTML = html; $("#velo").classList.add("ver"); const f = $("#ventana [autofocus]"); if(f) f.focus(); }
+function cerrarVentana(){ $("#velo").classList.remove("ver"); }
+$("#velo").addEventListener("click", e => { if(e.target.id === "velo") cerrarVentana(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") cerrarVentana(); });
+function csv(nombre, filas){
+  const txt = "﻿" + filas.map(f => f.map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"})); a.download = nombre; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+
+const VISTAS = {resumen:vResumen, pedidos:vPedidos, vender:vVender, inventario:vInventario, movimientos:vMovimientos, mayoristas:vMayoristas, ajustes:vAjustes};
+try{ if(sessionStorage.getItem("tiska-panel") === "ok") entrar(); }catch(e){}
+</script>
+</body>
+</html>

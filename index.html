@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiska Joyas · Colón, Panamá</title>
+<meta name="description" content="Joyas y relojes a precios de Zona Libre en Colón 2000 Duty Free. Ventas al detal y al por mayor, envíos a todo Panamá.">
+<meta property="og:title" content="Tiska Joyas · Colón, Panamá">
+<meta property="og:description" content="Cadenas, dijes, aretes, pulseras y relojes originales. Pide por WhatsApp y te lo enviamos.">
+<meta property="og:image" content="img/queen-mom.jpg">
+<meta name="theme-color" content="#0a4746">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marfil:#faf6ef; --crema:#f2eadc; --arena:#e6d8bf;
+  --verde:#0d5c5a; --verde-2:#0a4746; --verde-3:#06302f; --verde-claro:#1a8a86;
+  --oro:#b8893b; --oro-2:#d9b56a; --tinta:#1d2523; --gris:#5f6866;
+  --r:18px; --sombra:0 18px 40px -22px rgba(13,60,58,.45);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--marfil);color:var(--tinta);font-family:Jost,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+
+/* barra superior */
+.aviso{background:var(--verde-3);color:#f3e7cf;font-size:13px;letter-spacing:.04em;overflow:hidden;white-space:nowrap}
+.aviso .cinta{display:inline-flex;gap:48px;padding:9px 0;animation:cinta 36s linear infinite}
+.aviso span::before{content:"✦";color:var(--oro-2);margin-right:12px}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:30;background:rgba(250,246,239,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.sombra{border-color:rgba(184,137,59,.2);box-shadow:0 10px 30px -24px rgba(0,0,0,.4)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px}
+.marca img{width:44px;height:44px;border-radius:50%;border:1px solid var(--arena)}
+.marca b{font-family:"Cormorant Garamond",serif;font-size:27px;color:var(--verde);letter-spacing:.02em;line-height:1}
+.marca small{display:block;font-size:10px;letter-spacing:.32em;color:var(--oro);text-transform:uppercase}
+.menu{display:flex;gap:30px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.menu a{position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--oro);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.menu a:hover::after{transform:scaleX(1)}
+.btn-bolsa{position:relative;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--verde);color:#fff;font-size:14px;transition:transform .15s}
+.btn-bolsa:active{transform:scale(.96)}
+.btn-bolsa .n{min-width:20px;height:20px;border-radius:10px;background:var(--oro-2);color:var(--verde-3);font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 5px}
+.btn-bolsa.salta .n{animation:salta .5s var(--ease)}
+@keyframes salta{40%{transform:scale(1.45)}}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-size:15px;font-weight:500;letter-spacing:.02em;transition:transform .15s,background .25s,color .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-oro{background:linear-gradient(135deg,#c99a48,#e7c887 50%,#b8893b);background-size:200% 100%;color:#2b1f08;box-shadow:0 12px 26px -12px rgba(184,137,59,.85)}
+.btn-oro:hover{background-position:100% 0}
+.btn-linea{border:1px solid var(--verde);color:var(--verde)}
+.btn-linea:hover{background:var(--verde);color:#fff}
+.eti{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--oro)}
+.eti::before{content:"";width:34px;height:1px;background:currentColor}
+
+/* portada */
+.hero{position:relative;padding:64px 0 96px;background:
+  radial-gradient(900px 480px at 88% 0%,rgba(217,181,106,.28),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(13,92,90,.10),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .wrap>*{min-width:0}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(46px,6.4vw,88px);line-height:.98;color:var(--verde-2);margin:18px 0 22px;letter-spacing:-.015em}
+.hero h1 em{font-family:"Pinyon Script",cursive;font-style:normal;color:var(--oro);font-size:1.08em;display:inline-block;transform:translateY(.06em)}
+.hero p{color:var(--gris);max-width:470px;font-size:17px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.datos{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(184,137,59,.25);max-width:480px}
+.datos div b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--verde);line-height:1}
+.datos div{font-size:13px;color:var(--gris)}
+.collage{position:relative;height:560px}
+.collage .a{position:absolute;right:0;top:0;width:72%;height:88%;border-radius:240px 240px 24px 24px;overflow:hidden;box-shadow:var(--sombra);border:8px solid #fff}
+.collage .b{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:var(--sombra)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .a img{object-position:50% 20%}
+.sello{position:absolute;right:8%;bottom:4%;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--sombra)}
+.sello .script{display:block;font-size:30px;color:var(--oro);line-height:1.1}
+.sello small{font-size:12px;color:var(--gris);letter-spacing:.06em}
+.brillo{position:absolute;left:30%;top:6%;width:92px;height:92px;border-radius:50%;background:var(--verde);color:#f6e7c8;display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;box-shadow:0 14px 30px -12px rgba(10,71,70,.7);animation:flota 6s ease-in-out infinite}
+.brillo b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:0;text-transform:none}
+@keyframes flota{50%{transform:translateY(-8px) rotate(6deg)}}
+
+/* categorías */
+.cats{padding:0 0 30px}
+.cats .fila{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{text-align:center;cursor:pointer}
+.cat .c{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--arena);padding:5px;background:#fff;transition:transform .4s var(--ease),border-color .3s}
+.cat .c img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cat:hover .c{transform:translateY(-4px);border-color:var(--oro)}
+.cat span{display:block;margin-top:10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+
+/* secciones */
+section{padding:88px 0}
+.titulo{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.titulo h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,4.6vw,58px);line-height:1.02;color:var(--verde-2)}
+.titulo h2 .script{color:var(--oro)}
+.titulo p{color:var(--gris);max-width:400px}
+
+/* barra de catálogo */
+.barra{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:28px}
+.filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;max-width:100%}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;padding:9px 18px;border-radius:999px;border:1px solid var(--arena);background:#fff;font-size:14px;transition:all .25s}
+.filtro:hover{border-color:var(--oro)}
+.filtro[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.buscar{position:relative;flex:0 1 280px}
+.buscar input{width:100%;padding:11px 16px 11px 40px;border-radius:999px;border:1px solid var(--arena);background:#fff;font:inherit;font-size:16px}
+.buscar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gris)}
+
+/* productos */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid rgba(230,216,191,.7);display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease);animation:entra .6s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
+.card .foto{position:relative;aspect-ratio:1;overflow:hidden;background:var(--crema);cursor:zoom-in}
+.card .foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),opacity .5s;opacity:0}
+.card .foto img.cargada{opacity:1}
+.card:hover .foto img{transform:scale(1.07)}
+.card .ver{position:absolute;left:12px;right:12px;bottom:12px;padding:10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--verde-2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-align:center;transform:translateY(130%);transition:transform .4s var(--ease)}
+.card:hover .ver{transform:none}
+.tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:var(--verde);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.card .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .cat-n{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.card h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;line-height:1.15}
+.card .pie{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
+.precio{font-size:18px;font-weight:600;color:var(--verde)}
+.agregar{width:42px;height:42px;border-radius:50%;background:var(--verde);color:#fff;font-size:22px;display:grid;place-items:center;transition:transform .15s,background .25s}
+.agregar:hover{background:var(--verde-claro)}
+.agregar:active{transform:scale(.9)}
+.agregar.ok{background:var(--oro)}
+.nada{grid-column:1/-1;text-align:center;color:var(--gris);padding:40px}
+
+/* cómo comprar */
+.pasos{background:var(--crema)}
+.pasos .fila{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+.paso{background:#fff;border-radius:var(--r);padding:30px;position:relative;overflow:hidden}
+.paso::before{counter-increment:p;content:"0" counter(p);position:absolute;right:18px;top:6px;font-family:"Cormorant Garamond",serif;font-size:84px;color:var(--crema);line-height:1}
+.paso .ic{width:52px;height:52px;border-radius:16px;background:var(--verde);color:var(--oro-2);display:grid;place-items:center;margin-bottom:18px;position:relative}
+.paso h3{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;color:var(--verde-2);position:relative}
+.paso p{color:var(--gris);font-size:15px;margin-top:6px;position:relative}
+
+/* colección destacada */
+.queen{background:var(--verde-3);color:#f3ead9;position:relative;overflow:hidden}
+.queen::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 78% 50%,rgba(217,181,106,.22),transparent 70%)}
+.queen .wrap{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.queen h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,5vw,66px);line-height:1;color:#fff;margin-top:14px}
+.queen h2 .script{display:block;color:var(--oro-2);font-size:1.1em}
+.queen p{color:#cfdcd8;margin:18px 0 28px;max-width:440px}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start}
+.trio img{border-radius:16px;aspect-ratio:3/4;object-fit:cover;width:100%;border:1px solid rgba(217,181,106,.35)}
+.trio img:nth-child(2){margin-top:40px}
+.trio img:nth-child(3){margin-top:80px}
+
+/* gift card */
+.regalo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.regalo .wrap>*{min-width:0}
+.gift{aspect-ratio:1.6;border-radius:22px;padding:26px;position:relative;overflow:hidden;color:var(--verde-2);
+  background:linear-gradient(135deg,#fbf5e8 0%,#efe0bf 45%,#e1c78f 100%);box-shadow:0 30px 60px -30px rgba(120,86,30,.6);
+  display:flex;flex-direction:column;justify-content:space-between;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s}
+.gift::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(-100%);animation:luz 4.5s ease-in-out infinite}
+@keyframes luz{60%,100%{transform:translateX(100%)}}
+.gift .sup{display:flex;justify-content:space-between;align-items:center}
+.gift .sup img{width:52px;height:52px;border-radius:50%}
+.gift .script{font-size:44px;line-height:1;color:var(--verde)}
+.gift .monto{font-family:"Cormorant Garamond",serif;font-size:64px;font-weight:600;line-height:1}
+.gift small{font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.montos{display:flex;gap:10px;margin:22px 0 26px;flex-wrap:wrap}
+.monto-b{width:72px;height:56px;border-radius:14px;border:1px solid var(--arena);background:#fff;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--verde);transition:all .25s}
+.monto-b[aria-pressed="true"]{background:var(--verde);color:#fff;border-color:var(--verde)}
+
+/* cupones */
+.cupones{background:var(--crema)}
+.cupon-fila{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cupon{background:#fff;border-radius:var(--r);padding:28px;position:relative;border:1px dashed var(--oro)}
+.cupon::before,.cupon::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--crema);transform:translateY(-50%)}
+.cupon::before{left:-12px}.cupon::after{right:-12px}
+.cupon b{font-family:"Cormorant Garamond",serif;font-size:56px;color:var(--verde);line-height:1}
+.cupon h3{font-size:16px;font-weight:600;margin:6px 0 4px}
+.cupon p{font-size:14px;color:var(--gris)}
+
+/* mayoristas */
+.mayor .caja{background:linear-gradient(120deg,var(--verde) 0%,var(--verde-3) 100%);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.mayor .caja::after{content:"✦";position:absolute;right:-30px;top:-80px;font-size:320px;color:rgba(217,181,106,.08);line-height:1}
+.mayor h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4vw,50px);line-height:1.05;margin-top:14px}
+.mayor ul{list-style:none;margin-top:18px;display:grid;gap:8px;color:#d4e3df}
+.mayor li::before{content:"✦ ";color:var(--oro-2)}
+form.f{display:grid;gap:12px;position:relative;z-index:1}
+.f input,.f select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:16px}
+.f input::placeholder{color:#b9cdc8}
+.f select option{color:var(--tinta)}
+
+/* galería instagram */
+.insta{padding-bottom:40px}
+.mosaico{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.mosaico a{position:relative;aspect-ratio:1;overflow:hidden;border-radius:12px}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mosaico a::after{content:"";position:absolute;inset:0;background:rgba(10,71,70,.0);transition:background .3s}
+.mosaico a:hover img{transform:scale(1.08)}
+.mosaico a:hover::after{background:rgba(10,71,70,.25)}
+
+/* visita */
+.visita .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.punto{background:#fff;border:1px solid rgba(230,216,191,.8);border-radius:var(--r);padding:28px}
+.punto .ic{width:48px;height:48px;border-radius:14px;background:var(--crema);display:grid;place-items:center;color:var(--verde);margin-bottom:16px}
+.punto h3{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--verde-2)}
+.punto p{color:var(--gris);font-size:15px;margin-top:6px}
+.punto a{display:inline-block;margin-top:12px;color:var(--oro);font-weight:500;border-bottom:1px solid currentColor}
+
+footer{background:var(--verde-3);color:#b9cdc8;padding:56px 0 40px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer b{color:#fff;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500}
+footer h4{color:var(--oro-2);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;font-weight:500}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:#fff}
+footer .bajo{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-top:10px;font-size:12px}
+
+/* preguntar por WhatsApp dentro de cada producto */
+.preguntar{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:#1faa53;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);transition:transform .2s,background .2s;z-index:2}
+.preguntar:hover{transform:scale(1.08);background:#25d366;color:#fff}
+.btn-wa{border:1px solid #1faa53;color:#178a43}
+.btn-wa:hover{background:#25d366;border-color:#25d366;color:#fff}
+.stock{font-size:12px;color:var(--gris)}
+.stock.poco{color:#b45a1f;font-weight:500}
+.card.agotada .foto img{filter:grayscale(.7);opacity:.6!important}
+.sello-agotado{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);background:var(--verde-3);color:#fff;padding:8px 18px;border-radius:999px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.agregar:disabled{background:var(--arena);cursor:not-allowed}
+.mini-gift{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#fbf5e8,#e1c78f);display:grid;place-items:center;font-family:"Pinyon Script",cursive;color:var(--verde);font-size:20px}
+
+/* pago dentro de la bolsa */
+.checkout{display:grid;gap:12px;padding:6px 0 10px}
+.checkout h4{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--verde-2);margin-top:6px}
+.checkout label{display:grid;gap:5px;font-size:13px;color:var(--gris)}
+.checkout input,.checkout textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--arena);background:#fff;font:inherit;font-size:16px;color:var(--tinta)}
+.checkout textarea{min-height:64px;resize:vertical}
+.opciones{display:grid;gap:8px}
+.opcion{display:flex!important;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--arena);border-radius:12px;background:#fff;cursor:pointer;color:var(--tinta)!important;font-size:15px!important}
+.opcion:has(input:checked){border-color:var(--verde);background:#eef6f4}
+.opcion input{width:auto;accent-color:var(--verde)}
+.opcion small{margin-left:auto;color:var(--gris);font-size:12px}
+.error{color:#b3261e;font-size:14px;text-align:center}
+.listo{text-align:center;padding:40px 6px;display:grid;gap:12px;justify-items:center}
+.listo .check{width:72px;height:72px;border-radius:50%;background:var(--verde);color:var(--oro-2);display:grid;place-items:center;font-size:34px;animation:salta .6s var(--ease)}
+.listo h4{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:500;color:var(--verde-2)}
+.listo .num{font-size:15px;background:var(--crema);padding:8px 16px;border-radius:999px}
+.listo p{color:var(--gris);font-size:15px}
+.volver{color:var(--gris);font-size:14px;text-decoration:underline;justify-self:center}
+
+/* barra móvil */
+.barra-movil{display:none}
+
+/* bolsa */
+.velo{position:fixed;inset:0;background:rgba(6,30,29,.5);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.abierta{opacity:1;pointer-events:auto}
+.bolsa{position:fixed;top:0;right:0;height:100dvh;width:min(420px,100%);background:var(--marfil);z-index:60;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .42s var(--ease)}
+.bolsa.abierta{transform:none}
+.bolsa .cab{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 16px;border-bottom:1px solid var(--arena)}
+.bolsa .cab h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;color:var(--verde-2)}
+.cerrar{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--arena);font-size:20px}
+.items{flex:1;overflow:auto;padding:12px 22px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(230,216,191,.6)}
+.item img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.item h4{font-size:15px;font-weight:500;line-height:1.2}
+.item small{color:var(--gris)}
+.cant{display:flex;align-items:center;gap:8px}
+.cant button{width:30px;height:30px;border-radius:50%;border:1px solid var(--arena);background:#fff}
+.vacia{text-align:center;color:var(--gris);padding:60px 10px}
+.vacia .script{font-size:40px;color:var(--oro);display:block}
+.resumen{padding:18px 22px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--arena);background:#fff;display:grid;gap:8px}
+.resumen .fila{display:flex;justify-content:space-between;font-size:15px}
+.resumen .desc{color:var(--verde-claro)}
+.resumen .total{font-size:20px;font-weight:600;color:var(--verde-2)}
+.meta{height:6px;border-radius:3px;background:var(--crema);overflow:hidden}
+.meta i{display:block;height:100%;background:linear-gradient(90deg,var(--oro),var(--oro-2));transition:width .5s var(--ease)}
+.resumen .pista{font-size:13px;color:var(--oro);text-align:center}
+
+/* vista rápida */
+.modal{position:fixed;inset:0;z-index:65;display:grid;place-items:center;padding:16px;pointer-events:none}
+.modal .panel{width:min(880px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--marfil);border-radius:24px;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(20px) scale(.97);transition:opacity .3s,transform .4s var(--ease);pointer-events:none;position:relative}
+.modal.abierta .panel{opacity:1;transform:none;pointer-events:auto}
+.modal .panel>img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.modal .txt{padding:36px 32px;display:flex;flex-direction:column;gap:12px}
+.modal h3{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:500;line-height:1.05;color:var(--verde-2)}
+.modal .precio{font-size:24px}
+.modal p{color:var(--gris)}
+.modal ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--gris);margin:4px 0 8px}
+.modal li::before{content:"✦ ";color:var(--oro)}
+.modal .cerrar{position:absolute;top:14px;right:14px;z-index:2}
+.modal .btns{display:grid;gap:10px;margin-top:auto}
+
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--verde-3);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:all .3s;z-index:70;pointer-events:none;white-space:nowrap}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+
+.aparece{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.aparece.si{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .hero .wrap,.queen .wrap,.regalo .wrap,.mayor .caja{grid-template-columns:1fr}
+  .collage{height:440px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .cats .fila{grid-template-columns:repeat(6,92px);overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+  .cupon-fila,.visita .wrap,.pasos .fila{grid-template-columns:1fr}
+  .mosaico{grid-template-columns:repeat(3,1fr)}
+  .mayor .caja{padding:34px 24px}
+  .hero{padding:36px 0 64px}
+  section{padding:64px 0}
+  footer .wrap{grid-template-columns:1fr}
+  .modal{padding:0;place-items:end center}
+  .modal .panel{grid-template-columns:1fr;border-radius:24px 24px 0 0;max-height:92dvh}
+  .modal .panel>img{aspect-ratio:4/3}
+  .modal .txt{padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+  .barra-movil{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--verde-3);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;align-items:center;justify-content:space-between;box-shadow:0 16px 30px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .4s var(--ease)}
+  .barra-movil.ver{transform:none}
+  .barra-movil small{display:block;color:#b9cdc8;font-size:12px}
+  .barra-movil b{font-size:17px}
+  .barra-movil .btn{padding:11px 18px;font-size:14px}
+}
+@media (max-width:480px){
+  .card h3{font-size:18px}.card .info{padding:12px}
+  .card .ver{display:none}
+  .btn-bolsa span.t{display:none}
+  .gift .monto{font-size:48px}.gift .script{font-size:34px}
+  .collage{height:380px}
+  .brillo{width:78px;height:78px;left:24%}
+  .datos{gap:22px}
+  .buscar{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aparece{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="aviso" aria-label="Avisos">
+  <div class="cinta">
+    <span>Envíos a todo el interior del país</span><span>Ventas al detal y al por mayor</span><span>15% y 20% de descuento automático</span><span>Gift Cards desde $10</span><span>Colón 2000 Duty Free</span>
+    <span>Envíos a todo el interior del país</span><span>Ventas al detal y al por mayor</span><span>15% y 20% de descuento automático</span><span>Gift Cards desde $10</span><span>Colón 2000 Duty Free</span>
+  </div>
+</div>
+
+<header id="cab">
+  <div class="wrap nav">
+    <a class="marca" href="#">
+      <img src="img/logo.jpg" alt="Logo de Tiska">
+      <span><b>Tiska</b><small>Joyas · Panamá</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#queen">Colección</a>
+      <a href="#regalo">Gift Card</a>
+      <a href="#mayor">Por mayor</a>
+      <a href="#visita">Visítanos</a>
+    </nav>
+    <button class="btn-bolsa" id="abrirBolsa" aria-label="Abrir bolsa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="t">Mi bolsa</span><span class="n" id="contador">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="aparece">
+      <span class="eti">Colón · Panamá</span>
+      <h1>Brillo que se <em>regala,</em> elegancia que se queda.</h1>
+      <p>Cadenas, dijes, pulseras, aretes y relojes originales a precios de Zona Libre. Compra en la tienda o desde tu casa y te lo enviamos a cualquier parte de Panamá.</p>
+      <div class="acciones">
+        <a class="btn btn-oro" href="#catalogo">Ver el catálogo</a>
+        <a class="btn btn-linea" href="#queen" data-filtro="Queen Mom">Colección Queen Mom</a>
+      </div>
+      <div class="datos">
+        <div><b>+3.8k</b>clientas nos siguen</div>
+        <div><b>1,100+</b>piezas publicadas</div>
+        <div><b>Detal</b>y al por mayor</div>
+      </div>
+    </div>
+    <div class="collage aparece">
+      <div class="a"><img src="img/queen-mom.jpg" alt="Modelo con collar de corazón y anillos dorados"></div>
+      <div class="b"><img src="img/cadena-modelo.jpg" alt="Cadena trenzada dorada"></div>
+      <div class="brillo"><span><b>20%</b>en compras<br>de $20+</span></div>
+      <div class="sello"><span class="script">The Queen Mom</span><small>Nueva colección · Diciembre</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="cats">
+  <div class="wrap fila" id="cats"></div>
+</div>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="titulo aparece">
+      <h2>Nuestro <span class="script">catálogo</span></h2>
+      <p>Toca una foto para verla de cerca, agrégala a tu bolsa y haz tu pedido aquí mismo. ¿Dudas sobre una pieza? Pregúntanos con el botón verde.</p>
+    </div>
+    <div class="barra">
+      <div class="filtros" id="filtros"></div>
+      <label class="buscar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar: corazón, Invicta, perla…" aria-label="Buscar joyas">
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="pasos">
+  <div class="wrap">
+    <div class="titulo aparece"><h2>Comprar es <span class="script">así de fácil</span></h2><p>Sin registrarte. Haz tu pedido en el catálogo en menos de un minuto.</p></div>
+    <div class="fila">
+      <div class="paso aparece"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><h3>Elige tus joyas</h3><p>Agrega a tu bolsa lo que te enamore. El descuento se aplica solo.</p></div>
+      <div class="paso aparece"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></div><h3>Haz tu pedido</h3><p>Pon tus datos, elige cómo recibirlo y cómo pagar. Recibes tu número de pedido.</p></div>
+      <div class="paso aparece"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div><h3>Recíbelo o retíralo</h3><p>Delivery en Colón, envío al interior o retiro en Colón 2000.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="queen" id="queen">
+  <div class="wrap">
+    <div class="aparece">
+      <span class="eti" style="color:var(--oro-2)">Colección especial</span>
+      <h2>Elegancia, amor y grandeza <span class="script">The Queen Mom</span></h2>
+      <p>Dijes de corazón, pulseras "Mom", cadenas torzal y piezas con circones pensadas para la reina de la casa. Perfectas para Navidad, cumpleaños o simplemente porque sí.</p>
+      <a class="btn btn-oro" href="#catalogo" data-filtro="Queen Mom">Ver la colección</a>
+    </div>
+    <div class="trio aparece">
+      <img src="img/cadena.jpg" alt="Cadena torzal con dije de corazón Mom">
+      <img src="img/pulsera-mom.jpg" alt="Pulsera Mom con cordón rojo">
+      <img src="img/corazon.jpg" alt="Dije de corazón dorado">
+    </div>
+  </div>
+</section>
+
+<section class="regalo" id="regalo">
+  <div class="wrap">
+    <div class="gift aparece" id="giftCard">
+      <div class="sup"><img src="img/logo.jpg" alt=""><small>Gift Card</small></div>
+      <div><span class="script">Para ti</span><div class="monto" id="giftMonto">$20</div></div>
+      <small>Tiska Joyas · Colón 2000</small>
+    </div>
+    <div class="aparece">
+      <span class="eti">¿No sabes qué regalar?</span>
+      <div class="titulo" style="margin:14px 0 0"><h2>Regala la libertad <span class="script">de elegir</span></h2></div>
+      <p style="color:var(--gris);margin-top:12px">Elige el monto y la persona escoge su joya favorita en la tienda o en línea.</p>
+      <div class="montos" id="montos"></div>
+      <a class="btn btn-oro" href="#" id="pedirGift">Agregar Gift Card a mi bolsa</a>
+    </div>
+  </div>
+</section>
+
+<section class="cupones">
+  <div class="wrap">
+    <div class="titulo aparece"><h2>Mientras más eliges, <span class="script">más ahorras</span></h2><p>Los descuentos se aplican solos en tu bolsa. Válidos por 7 días hábiles.</p></div>
+    <div class="cupon-fila">
+      <div class="cupon aparece"><b>15%</b><h3>Compras de $10 o más</h3><p>Descuento en toda la tienda.</p></div>
+      <div class="cupon aparece"><b>20%</b><h3>Compras de $20 o más</h3><p>El mejor precio para regalar en grande.</p></div>
+      <div class="cupon aparece"><b>🚚</b><h3>Envíos al interior</h3><p>Te lo enviamos a cualquier provincia del país.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="mayor" id="mayor">
+  <div class="wrap">
+    <div class="caja aparece">
+      <div>
+        <span class="eti" style="color:var(--oro-2)">Para emprendedoras</span>
+        <h2>Vende joyas con precios de Zona Libre</h2>
+        <ul>
+          <li>Precios especiales al por mayor</li>
+          <li>Surtido de cadenas, aretes, pulseras y relojes</li>
+          <li>Envío a tu provincia</li>
+        </ul>
+      </div>
+      <form class="f" id="formMayor">
+        <input name="nombre" placeholder="Tu nombre" required autocomplete="name">
+        <input name="telefono" placeholder="Tu celular" required inputmode="tel" autocomplete="tel">
+        <input name="lugar" placeholder="Ciudad o provincia" required>
+        <select name="interes">
+          <option>Me interesa: joyería en general</option>
+          <option>Me interesa: relojes</option>
+          <option>Me interesa: cadenas y dijes</option>
+          <option>Me interesa: aretes y pulseras</option>
+        </select>
+        <button class="btn btn-oro">Quiero la lista de precios</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="insta">
+  <div class="wrap">
+    <div class="titulo aparece"><h2>Síguenos en <span class="script">Instagram</span></h2><p><a href="https://www.instagram.com/tiska_panama/" target="_blank" rel="noopener" style="color:var(--oro);border-bottom:1px solid">@tiska_panama</a> · novedades y piezas nuevas cada semana.</p></div>
+    <div class="mosaico aparece" id="mosaico"></div>
+  </div>
+</section>
+
+<section class="visita" id="visita">
+  <div class="wrap">
+    <div class="punto aparece">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <h3>Tienda física</h3>
+      <p>Colón 2000 Duty Free, Ciudad de Colón.</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Col%C3%B3n+2000+Duty+Free" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="punto aparece">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
+      <h3>Delivery y envíos</h3>
+      <p>Entregas en Colón y envíos a todo el interior del país. Elige la opción al hacer tu pedido.</p>
+      <a href="#catalogo">Ir al catálogo</a>
+    </div>
+    <div class="punto aparece">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div>
+      <h3>Síguenos</h3>
+      <p>Novedades y piezas nuevas cada semana.</p>
+      <a href="https://www.instagram.com/tiska_panama/" target="_blank" rel="noopener">@tiska_panama</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Tiska Joyas</b><p style="margin-top:8px;max-width:300px">Tiska Panamá Corp · Joyas y relojes a precios de Zona Libre en Colón 2000 Duty Free.</p></div>
+    <div><h4>Tienda</h4><a href="#catalogo">Catálogo</a><a href="#queen">The Queen Mom</a><a href="#regalo">Gift Cards</a><a href="#mayor">Al por mayor</a></div>
+    <div><h4>Tiska</h4><a href="https://www.instagram.com/tiska_panama/" target="_blank" rel="noopener">Instagram</a><a href="#visita">Colón 2000 Duty Free</a><a href="admin.html">Acceso del personal</a></div>
+    <div class="bajo">© 2026 Tiska Panamá Corp. Precios sujetos a disponibilidad.</div>
+  </div>
+</footer>
+
+<div class="barra-movil" id="barraMovil">
+  <div><small id="bmCant">0 piezas</small><b id="bmTotal">$0.00</b></div>
+  <button class="btn btn-oro" id="bmVer">Ver mi bolsa</button>
+</div>
+
+<div class="velo" id="velo"></div>
+<aside class="bolsa" id="bolsa" aria-label="Mi bolsa">
+  <div class="cab"><h3 id="bolsaTitulo">Mi bolsa</h3><button class="cerrar" id="cerrarBolsa" aria-label="Cerrar">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="resumen" id="resumen"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalle de la joya">
+  <div class="panel" id="panel"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="tienda-datos.js"></script>
+<script>
+const IC_WA = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>`;
+const cats = ["Todo","Queen Mom","Collares","Pulseras","Aretes","Anillos","Relojes","Para él"];
+const portadasCat = {"Collares":"img/set-cadenas.jpg","Pulseras":"img/pulsera-modelo.jpg","Aretes":"img/aretes-corazon.jpg","Anillos":"img/anillo.jpg","Relojes":"img/technomarine.jpg","Para él":"img/pulsera-cubana.jpg"};
+let filtro = "Todo", busca = "", paso = "bolsa", ultimoPedido = null, errorPago = "";
+let bolsa = {};
+try{ bolsa = JSON.parse(localStorage.getItem("tiska-bolsa")) || {}; }catch(e){}
+const $ = s => document.querySelector(s);
+const dinero = n => "$" + Number(n).toFixed(2);
+const prod = id => TISKA.producto(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const guardarBolsa = () => { try{ localStorage.setItem("tiska-bolsa", JSON.stringify(bolsa)); }catch(e){} };
+const quitarTildes = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const itemsBolsa = () => Object.entries(bolsa).map(([id,cant]) => ({id:+id, cant}));
+const preguntaWA = p => TISKA.linkWA(`Hola Tiska ✨ Tengo una pregunta sobre: ${p.nombre} (${dinero(p.precio)}).`);
+const miniatura = p => p.img ? `<img src="${esc(p.img)}" alt="">` : `<div class="mini-gift">Gift</div>`;
+function limpiarBolsa(){
+  Object.keys(bolsa).forEach(id => { const p = prod(id); if(!p || !p.activo || p.borrado){ delete bolsa[id]; return; }
+    const d = TISKA.disponible(p); if(d === 0) delete bolsa[id]; else if(bolsa[id] > d) bolsa[id] = d; });
+  guardarBolsa();
+}
+
+$("#cats").innerHTML = Object.entries(portadasCat).map(([c,img])=>`<a class="cat" href="#catalogo" data-filtro="${c}"><div class="c"><img src="${img}" alt="" loading="lazy"></div><span>${c}</span></a>`).join("");
+$("#mosaico").innerHTML = ["aretes-filigrana","cadena-modelo","invicta-rojo","collar-zafiro","pulseras-tenis","pulsera-leopardo"].map(i=>`<a href="https://www.instagram.com/tiska_panama/" target="_blank" rel="noopener"><img src="img/${i}.jpg" alt="Publicación de Tiska" loading="lazy"></a>`).join("");
+
+function pintarFiltros(){
+  $("#filtros").innerHTML = cats.map(c=>`<button class="filtro" aria-pressed="${c===filtro}" data-c="${c}">${c}</button>`).join("");
+}
+function etiquetaStock(p){
+  const d = TISKA.disponible(p);
+  if(d === 0) return `<span class="stock">Agotado</span>`;
+  if(d <= TISKA.db.ajustes.stockBajo) return `<span class="stock poco">¡Quedan ${d}!</span>`;
+  return `<span class="stock">Disponible</span>`;
+}
+function pintarGrid(){
+  const q = quitarTildes(busca.trim());
+  const lista = TISKA.productosTienda().filter(p=>(filtro==="Todo"||(filtro==="Queen Mom"?p.col:p.cat===filtro)) && (!q || quitarTildes(p.nombre+" "+p.det+" "+p.cat).includes(q)));
+  $("#grid").innerHTML = lista.length ? lista.map((p,i)=>{
+    const agotado = TISKA.disponible(p) === 0;
+    return `<article class="card${agotado?" agotada":""}" style="animation-delay:${Math.min(i,8)*45}ms">
+      <div class="foto" data-ver="${p.id}"><img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy" onload="this.classList.add('cargada')" onerror="this.classList.add('cargada')">
+        ${p.tag&&!agotado?`<span class="tag">${esc(p.tag)}</span>`:""}${agotado?`<span class="sello-agotado">Agotado</span>`:`<span class="ver">Vista rápida</span>`}
+        <a class="preguntar" href="${preguntaWA(p)}" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp sobre ${esc(p.nombre)}" title="Preguntar por WhatsApp">${IC_WA}</a></div>
+      <div class="info">
+        <span class="cat-n">${esc(p.cat)}</span>
+        <h3>${esc(p.nombre)}</h3>
+        ${etiquetaStock(p)}
+        <div class="pie"><span class="precio">${dinero(p.precio)}</span>
+        <button class="agregar" data-id="${p.id}" aria-label="Agregar ${esc(p.nombre)}" ${agotado?"disabled":""}>+</button></div>
+      </div>
+    </article>`}).join("") : `<p class="nada">No encontramos “${esc(busca)}”. Prueba con otra palabra.</p>`;
+}
+
+function pintarBolsa(){
+  limpiarBolsa();
+  const items = itemsBolsa(), c = TISKA.calcular(items);
+  $("#contador").textContent = c.n;
+  $("#bmCant").textContent = c.n + (c.n===1?" pieza":" piezas") + (c.pct?` · ${c.pct}% off`:"");
+  $("#bmTotal").textContent = dinero(c.total);
+  $("#barraMovil").classList.toggle("ver", c.n>0 && paso!=="listo");
+  $("#bolsaTitulo").textContent = paso==="pago" ? "Tu pedido" : paso==="listo" ? "¡Gracias!" : "Mi bolsa";
+
+  if(paso === "listo" && ultimoPedido){
+    const p = ultimoPedido;
+    $("#items").innerHTML = `<div class="listo"><div class="check">✓</div><h4>Pedido recibido</h4>
+      <span class="num">Pedido #${p.id} · ${dinero(p.total)}</span>
+      <p>${esc(p.cliente.nombre)}, ya separamos tus joyas. Te contactaremos al <b>${esc(p.cliente.telefono)}</b> para confirmar el pago por ${esc(TISKA.PAGOS[p.pago])} y ${p.entrega.tipo==="retiro"?"coordinar el retiro en Colón 2000":"coordinar la entrega"}.</p>
+      <button class="volver" id="seguir">Seguir viendo joyas</button></div>`;
+    $("#resumen").innerHTML = ""; return;
+  }
+  if(!items.length){
+    paso = "bolsa";
+    $("#items").innerHTML = `<div class="vacia"><span class="script">Tu bolsa está vacía</span>Agrega tus joyas favoritas del catálogo.</div>`;
+    $("#resumen").innerHTML = ""; return;
+  }
+  const resumen = `
+    ${c.base>0?`<div class="meta"><i style="width:${Math.min(100,c.base/20*100)}%"></i></div>
+    <div class="pista">${c.base<10?`Te faltan ${dinero(10-c.base)} para 15% de descuento`:c.base<20?`Te faltan ${dinero(20-c.base)} para 20% de descuento`:"¡Tienes el 20% de descuento! ✨"}</div>`:""}
+    <div class="fila"><span>Subtotal</span><span>${dinero(c.sub)}</span></div>
+    ${c.pct?`<div class="fila desc"><span>Descuento ${c.pct}%</span><span>−${dinero(c.desc)}</span></div>`:""}
+    <div class="fila total"><span>Total</span><span>${dinero(c.total)}</span></div>`;
+
+  if(paso === "pago"){
+    const v = window._form || {};
+    $("#items").innerHTML = `<form class="checkout" id="formPago" novalidate>
+      <h4>Tus datos</h4>
+      <label>Nombre y apellido<input name="nombre" required autocomplete="name" value="${esc(v.nombre)}"></label>
+      <label>Celular<input name="telefono" required inputmode="tel" autocomplete="tel" placeholder="6000-0000" value="${esc(v.telefono)}"></label>
+      <h4>¿Cómo lo recibes?</h4>
+      <div class="opciones">
+        ${Object.entries(TISKA.ENTREGAS).map(([k,t])=>`<label class="opcion"><input type="radio" name="entrega" value="${k}" ${(v.entrega||"retiro")===k?"checked":""}>${t}<small>${k==="retiro"?"Gratis":"Costo a confirmar"}</small></label>`).join("")}
+      </div>
+      <label id="campoDir" ${(v.entrega||"retiro")==="retiro"?"hidden":""}>Dirección completa<textarea name="direccion" placeholder="Provincia, ciudad, barrio, casa o punto de referencia">${esc(v.direccion)}</textarea></label>
+      <h4>¿Cómo pagas?</h4>
+      <div class="opciones">
+        ${["yappy","transferencia","efectivo"].map(k=>`<label class="opcion"><input type="radio" name="pago" value="${k}" ${(v.pago||"yappy")===k?"checked":""}>${TISKA.PAGOS[k]}${k==="efectivo"?"<small>Al retirar o recibir</small>":""}</label>`).join("")}
+      </div>
+      <label>Nota (opcional)<textarea name="nota" placeholder="Talla, color, es para regalo…">${esc(v.nota)}</textarea></label>
+    </form>`;
+    $("#resumen").innerHTML = resumen + (errorPago?`<p class="error">${esc(errorPago)}</p>`:"") +
+      `<button class="btn btn-oro" id="confirmar">Confirmar pedido · ${dinero(c.total)}</button><button class="volver" id="atras">← Volver a mi bolsa</button>`;
+    return;
+  }
+  $("#items").innerHTML = items.map(({id,cant})=>{const p=prod(id), d=TISKA.disponible(p);return `
+    <div class="item">${miniatura(p)}<div><h4>${esc(p.nombre)}</h4><small>${dinero(p.precio)}${d!==Infinity&&d<=TISKA.db.ajustes.stockBajo?` · quedan ${d}`:""}</small></div>
+    <div class="cant"><button data-menos="${id}" aria-label="Quitar uno">−</button><span>${cant}</span><button data-mas="${id}" aria-label="Agregar uno" ${cant>=d?"disabled":""}>+</button></div></div>`}).join("");
+  $("#resumen").innerHTML = resumen + `<button class="btn btn-oro" id="irPago">Continuar con mi pedido</button>`;
+}
+function leerForm(){
+  const f = $("#formPago"); if(!f) return window._form || {};
+  const d = Object.fromEntries(new FormData(f)); window._form = d; return d;
+}
+function confirmar(){
+  const d = leerForm();
+  const tel = (d.telefono||"").replace(/\D/g,"");
+  if(!d.nombre || d.nombre.trim().length < 3) errorPago = "Escribe tu nombre.";
+  else if(tel.length < 7) errorPago = "Escribe un celular válido.";
+  else if(d.entrega !== "retiro" && (!d.direccion || d.direccion.trim().length < 8)) errorPago = "Escribe la dirección de entrega.";
+  else errorPago = "";
+  if(errorPago){ pintarBolsa(); return; }
+  const r = TISKA.crearPedido({items:itemsBolsa(), cliente:{nombre:d.nombre.trim(), telefono:d.telefono.trim()},
+    entrega:{tipo:d.entrega, direccion:d.entrega==="retiro"?"":d.direccion.trim()}, pago:d.pago, nota:(d.nota||"").trim(), canal:"web"});
+  if(!r.ok){ errorPago = r.error + ". Revisa tu bolsa."; paso="bolsa"; pintarTodo(); toast("Algunas piezas se acaban de agotar"); return; }
+  ultimoPedido = r.pedido; bolsa = {}; guardarBolsa(); window._form = {nombre:d.nombre, telefono:d.telefono}; paso = "listo"; errorPago = "";
+  pintarTodo();
+}
+function agregar(id, boton){
+  const p = prod(id), d = TISKA.disponible(p);
+  if((bolsa[id]||0) >= d){ toast(d===0?"Esta pieza está agotada":"No hay más unidades disponibles"); return; }
+  bolsa[id]=(bolsa[id]||0)+1; guardarBolsa(); if(paso==="listo") paso="bolsa"; pintarBolsa();
+  const b=$("#abrirBolsa"); b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta");
+  if(boton){boton.classList.add("ok"); boton.textContent="✓"; setTimeout(()=>{boton.classList.remove("ok");boton.textContent="+"},900);}
+  toast("Agregado a tu bolsa ✨");
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("ver");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("ver"),2000)}
+function abrir(si){
+  if(si && paso==="listo" && !Object.keys(bolsa).length && !ultimoPedido) paso="bolsa";
+  $("#bolsa").classList.toggle("abierta",si);$("#velo").classList.toggle("abierta",si||$("#modal").classList.contains("abierta"));
+  if(!si && paso==="listo"){ paso="bolsa"; ultimoPedido=null; pintarBolsa(); }
+}
+function verProducto(id){
+  const p=prod(id), d=TISKA.disponible(p), agotado = d===0;
+  $("#panel").innerHTML = `<button class="cerrar" data-cerrar-modal aria-label="Cerrar">×</button>
+    <img src="${esc(p.img)}" alt="${esc(p.nombre)}">
+    <div class="txt"><span class="eti">${esc(p.cat)}</span><h3>${esc(p.nombre)}</h3><span class="precio">${dinero(p.precio)}</span>
+    ${etiquetaStock(p)}
+    <p>${esc(p.det)}</p>
+    <ul><li>Retiro en Colón 2000 o envío a todo Panamá</li><li>15% desde $10 · 20% desde $20</li><li>Paga con Yappy, transferencia o efectivo</li></ul>
+    <div class="btns"><button class="btn btn-oro" data-agregar-modal="${p.id}" ${agotado?"disabled":""}>${agotado?"Agotado":"Agregar a mi bolsa"}</button>
+    <a class="btn btn-wa" href="${preguntaWA(p)}" target="_blank" rel="noopener">${IC_WA} Preguntar por WhatsApp</a></div></div>`;
+  $("#modal").classList.add("abierta"); $("#velo").classList.add("abierta");
+}
+function cerrarModal(){ $("#modal").classList.remove("abierta"); if(!$("#bolsa").classList.contains("abierta")) $("#velo").classList.remove("abierta"); }
+function pintarTodo(){ pintarGrid(); pintarBolsa(); }
+
+document.addEventListener("click",e=>{
+  const t = e.target.closest("button,a,[data-ver]"); if(!t) return;
+  if(t.classList.contains("preguntar")) return; // abre WhatsApp en otra pestaña
+  if(t.dataset.c){filtro=t.dataset.c;pintarFiltros();pintarGrid()}
+  if(t.dataset.filtro){filtro=t.dataset.filtro;pintarFiltros();pintarGrid()}
+  if(t.dataset.ver){verProducto(t.dataset.ver)}
+  if(t.classList.contains("agregar")) agregar(t.dataset.id,t);
+  if(t.dataset.agregarModal){agregar(t.dataset.agregarModal);cerrarModal()}
+  if(t.hasAttribute("data-cerrar-modal")) cerrarModal();
+  if(t.dataset.mas){agregar(t.dataset.mas)}
+  if(t.dataset.menos){const id=t.dataset.menos;if(--bolsa[id]<=0)delete bolsa[id];guardarBolsa();pintarBolsa()}
+  if(t.id==="irPago"){paso="pago";errorPago="";pintarBolsa();$("#items").scrollTop=0}
+  if(t.id==="atras"){leerForm();paso="bolsa";errorPago="";pintarBolsa()}
+  if(t.id==="confirmar"){confirmar()}
+  if(t.id==="seguir"){abrir(false)}
+});
+document.addEventListener("change",e=>{
+  if(e.target.name==="entrega"){ $("#campoDir").hidden = e.target.value==="retiro"; leerForm(); }
+});
+document.addEventListener("input",e=>{ if(e.target.closest("#formPago")) leerForm(); });
+$("#q").addEventListener("input",e=>{busca=e.target.value;pintarGrid()});
+$("#abrirBolsa").onclick=()=>abrir(true);
+$("#bmVer").onclick=()=>abrir(true);
+$("#cerrarBolsa").onclick=()=>abrir(false);
+$("#velo").onclick=()=>{cerrarModal();abrir(false)};
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")cerrarModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrarModal();abrir(false)}});
+
+// Gift Card: se compra en la misma bolsa
+const GIFTS = {10:101,15:102,20:103,30:104};
+let gift=20;
+$("#montos").innerHTML=[10,15,20,30].map(m=>`<button class="monto-b" data-m="${m}" aria-pressed="${m===gift}">$${m}</button>`).join("");
+$("#montos").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;gift=+b.dataset.m;
+  document.querySelectorAll(".monto-b").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("#giftMonto").textContent="$"+gift;
+  $("#giftCard").animate([{scale:1},{scale:1.03},{scale:1}],{duration:400,easing:"ease-out"});
+});
+const gc=$("#giftCard");
+if(matchMedia("(hover:hover)").matches){
+  gc.addEventListener("pointermove",e=>{const r=gc.getBoundingClientRect();gc.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");gc.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*14+"deg")});
+  gc.addEventListener("pointerleave",()=>{gc.style.setProperty("--rx","0deg");gc.style.setProperty("--ry","0deg")});
+}
+$("#pedirGift").onclick=e=>{e.preventDefault();agregar(GIFTS[gift]);abrir(true)};
+
+// Mayoristas: la solicitud llega al panel de Tiska
+$("#formMayor").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  TISKA.solicitud({nombre:d.nombre.trim(), telefono:d.telefono.trim(), lugar:d.lugar.trim(), interes:d.interes.replace("Me interesa: ","")});
+  e.target.reset(); toast("¡Listo! Te contactaremos con la lista de precios");};
+
+// Si el personal cambia precios o existencias en otra pestaña, la tienda se actualiza sola
+TISKA.alCambiar(pintarTodo);
+
+addEventListener("scroll",()=>$("#cab").classList.toggle("sombra",scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("si");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".aparece").forEach(el=>io.observe(el));
+
+pintarFiltros();pintarTodo();
+</script>
+</body>
+</html>
