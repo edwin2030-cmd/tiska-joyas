@@ -7,7 +7,8 @@
 <meta name="description" content="Joyas y relojes a precios de Zona Libre en Colón 2000 Duty Free. Ventas al detal y al por mayor, envíos a todo Panamá.">
 <meta property="og:title" content="Tiska Joyas · Colón, Panamá">
 <meta property="og:description" content="Cadenas, dijes, aretes, pulseras y relojes originales. Pide por WhatsApp y te lo enviamos.">
-<meta property="og:image" content="img/queen-mom.jpg">
+<meta property="og:image" content="/img/queen-mom.jpg">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#0a4746">
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -352,7 +353,7 @@ footer .bajo{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 
 <header id="cab">
   <div class="wrap nav">
-    <a class="marca" href="#">
+    <a class="marca" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">
       <img src="img/logo.jpg" alt="Logo de Tiska">
       <span><b>Tiska</b><small>Joyas · Panamá</small></span>
     </a>
@@ -562,7 +563,7 @@ footer .bajo{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 const IC_WA = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>`;
 const cats = ["Todo","Queen Mom","Collares","Pulseras","Aretes","Anillos","Relojes","Para él"];
 const portadasCat = {"Collares":"img/set-cadenas.jpg","Pulseras":"img/pulsera-modelo.jpg","Aretes":"img/aretes-corazon.jpg","Anillos":"img/anillo.jpg","Relojes":"img/technomarine.jpg","Para él":"img/pulsera-cubana.jpg"};
-let filtro = "Todo", busca = "", paso = "bolsa", ultimoPedido = null, errorPago = "";
+let filtro = "Todo", busca = "", paso = "bolsa", ultimoPedido = null, errorPago = "", enviando = false, errorCarga = "";
 let bolsa = {};
 try{ bolsa = JSON.parse(localStorage.getItem("tiska-bolsa")) || {}; }catch(e){}
 const $ = s => document.querySelector(s);
@@ -575,6 +576,7 @@ const itemsBolsa = () => Object.entries(bolsa).map(([id,cant]) => ({id:+id, cant
 const preguntaWA = p => TISKA.linkWA(`Hola Tiska ✨ Tengo una pregunta sobre: ${p.nombre} (${dinero(p.precio)}).`);
 const miniatura = p => p.img ? `<img src="${esc(p.img)}" alt="">` : `<div class="mini-gift">Gift</div>`;
 function limpiarBolsa(){
+  if(!TISKA.cargado) return; // no tocar la bolsa hasta tener el catálogo
   Object.keys(bolsa).forEach(id => { const p = prod(id); if(!p || !p.activo || p.borrado){ delete bolsa[id]; return; }
     const d = TISKA.disponible(p); if(d === 0) delete bolsa[id]; else if(bolsa[id] > d) bolsa[id] = d; });
   guardarBolsa();
@@ -593,6 +595,7 @@ function etiquetaStock(p){
   return `<span class="stock">Disponible</span>`;
 }
 function pintarGrid(){
+  if(!TISKA.cargado){ $("#grid").innerHTML = `<p class="nada">${errorCarga ? esc(errorCarga) + ` <button class="volver" id="reintentar">Intentar de nuevo</button>` : "Cargando joyas…"}</p>`; return; }
   const q = quitarTildes(busca.trim());
   const lista = TISKA.productosTienda().filter(p=>(filtro==="Todo"||(filtro==="Queen Mom"?p.col:p.cat===filtro)) && (!q || quitarTildes(p.nombre+" "+p.det+" "+p.cat).includes(q)));
   $("#grid").innerHTML = lista.length ? lista.map((p,i)=>{
@@ -625,6 +628,7 @@ function pintarBolsa(){
     $("#items").innerHTML = `<div class="listo"><div class="check">✓</div><h4>Pedido recibido</h4>
       <span class="num">Pedido #${p.id} · ${dinero(p.total)}</span>
       <p>${esc(p.cliente.nombre)}, ya separamos tus joyas. Te contactaremos al <b>${esc(p.cliente.telefono)}</b> para confirmar el pago por ${esc(TISKA.PAGOS[p.pago])} y ${p.entrega.tipo==="retiro"?"coordinar el retiro en Colón 2000":"coordinar la entrega"}.</p>
+      <a class="btn btn-wa" style="margin-top:14px" target="_blank" rel="noopener" href="${TISKA.linkWA(mensajePedido(p))}">${IC_WA} Enviar mi pedido por WhatsApp</a>
       <button class="volver" id="seguir">Seguir viendo joyas</button></div>`;
     $("#resumen").innerHTML = ""; return;
   }
@@ -658,7 +662,7 @@ function pintarBolsa(){
       <label>Nota (opcional)<textarea name="nota" placeholder="Talla, color, es para regalo…">${esc(v.nota)}</textarea></label>
     </form>`;
     $("#resumen").innerHTML = resumen + (errorPago?`<p class="error">${esc(errorPago)}</p>`:"") +
-      `<button class="btn btn-oro" id="confirmar">Confirmar pedido · ${dinero(c.total)}</button><button class="volver" id="atras">← Volver a mi bolsa</button>`;
+      `<button class="btn btn-oro" id="confirmar" ${enviando?"disabled":""}>${enviando?"Enviando pedido…":"Confirmar pedido · "+dinero(c.total)}</button><button class="volver" id="atras">← Volver a mi bolsa</button>`;
     return;
   }
   $("#items").innerHTML = items.map(({id,cant})=>{const p=prod(id), d=TISKA.disponible(p);return `
@@ -670,7 +674,13 @@ function leerForm(){
   const f = $("#formPago"); if(!f) return window._form || {};
   const d = Object.fromEntries(new FormData(f)); window._form = d; return d;
 }
-function confirmar(){
+function mensajePedido(p){
+  return `Hola Tiska ✨ Acabo de hacer el pedido #${p.id} en la tienda en línea.\n` +
+    p.items.map(it => `• ${it.cant} × ${it.nombre}`).join("\n") +
+    `\nTotal: ${dinero(p.total)} · ${TISKA.ENTREGAS[p.entrega.tipo]} · ${TISKA.PAGOS[p.pago]}\nA nombre de ${p.cliente.nombre} (${p.cliente.telefono})`;
+}
+async function confirmar(){
+  if(enviando) return;
   const d = leerForm();
   const tel = (d.telefono||"").replace(/\D/g,"");
   if(!d.nombre || d.nombre.trim().length < 3) errorPago = "Escribe tu nombre.";
@@ -678,9 +688,15 @@ function confirmar(){
   else if(d.entrega !== "retiro" && (!d.direccion || d.direccion.trim().length < 8)) errorPago = "Escribe la dirección de entrega.";
   else errorPago = "";
   if(errorPago){ pintarBolsa(); return; }
-  const r = TISKA.crearPedido({items:itemsBolsa(), cliente:{nombre:d.nombre.trim(), telefono:d.telefono.trim()},
+  enviando = true; pintarBolsa();
+  const r = await TISKA.crearPedido({items:itemsBolsa(), cliente:{nombre:d.nombre.trim(), telefono:d.telefono.trim()},
     entrega:{tipo:d.entrega, direccion:d.entrega==="retiro"?"":d.direccion.trim()}, pago:d.pago, nota:(d.nota||"").trim(), canal:"web"});
-  if(!r.ok){ errorPago = r.error + ". Revisa tu bolsa."; paso="bolsa"; pintarTodo(); toast("Algunas piezas se acaban de agotar"); return; }
+  enviando = false;
+  if(!r.ok){
+    if(r.estado === 409 && /existencia|agot/i.test(r.error||"")){ errorPago = r.error + ". Revisa tu bolsa."; paso="bolsa"; await TISKA.cargarTienda(); pintarTodo(); toast("Algunas piezas se acaban de agotar"); }
+    else { errorPago = r.error || "No pudimos enviar tu pedido. Intenta de nuevo."; pintarBolsa(); }
+    return;
+  }
   ultimoPedido = r.pedido; bolsa = {}; guardarBolsa(); window._form = {nombre:d.nombre, telefono:d.telefono}; paso = "listo"; errorPago = "";
   pintarTodo();
 }
@@ -758,12 +774,23 @@ if(matchMedia("(hover:hover)").matches){
 $("#pedirGift").onclick=e=>{e.preventDefault();agregar(GIFTS[gift]);abrir(true)};
 
 // Mayoristas: la solicitud llega al panel de Tiska
-$("#formMayor").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  TISKA.solicitud({nombre:d.nombre.trim(), telefono:d.telefono.trim(), lugar:d.lugar.trim(), interes:d.interes.replace("Me interesa: ","")});
-  e.target.reset(); toast("¡Listo! Te contactaremos con la lista de precios");};
+$("#formMayor").onsubmit=async e=>{e.preventDefault();const f=e.target, b=f.querySelector("button"), d=Object.fromEntries(new FormData(f));
+  b.disabled=true;
+  const r = await TISKA.solicitud({nombre:d.nombre.trim(), telefono:d.telefono.trim(), lugar:d.lugar.trim(), interes:d.interes.replace("Me interesa: ","")});
+  b.disabled=false;
+  if(r.ok){ f.reset(); toast("¡Listo! Te contactaremos con la lista de precios"); } else toast(r.error || "No se pudo enviar. Intenta de nuevo.");};
 
-// Si el personal cambia precios o existencias en otra pestaña, la tienda se actualiza sola
+// Catálogo y existencias desde la base de datos; se actualiza solo cada minuto y al volver a la pestaña
 TISKA.alCambiar(pintarTodo);
+async function cargar(){
+  const r = await TISKA.cargarTienda();
+  errorCarga = r.ok ? "" : "No pudimos cargar el catálogo.";
+  if(!r.ok) pintarGrid();
+}
+document.addEventListener("click", e => { if(e.target.id === "reintentar"){ errorCarga = ""; pintarGrid(); cargar(); } });
+setInterval(() => { if(!document.hidden && !enviando) TISKA.cargarTienda(); }, 60000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden && !enviando) TISKA.cargarTienda(); });
+cargar();
 
 addEventListener("scroll",()=>$("#cab").classList.toggle("sombra",scrollY>10),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("si");io.unobserve(x.target)}}),{threshold:.12});

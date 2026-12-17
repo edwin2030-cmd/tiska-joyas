@@ -184,10 +184,9 @@ select.estado{padding:9px 12px;border-radius:10px;border:1px solid var(--arena);
     <img src="img/logo.jpg" alt="Tiska">
     <h1>Panel Tiska</h1>
     <small>Inventario, pedidos y ventas</small>
-    <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="current-password" aria-label="PIN">
-    <button class="btn btn-v" style="padding:14px">Entrar</button>
+    <input id="pin" type="password" maxlength="200" placeholder="Contraseña" autocomplete="current-password" aria-label="Contraseña" required>
+    <button class="btn btn-v" style="padding:14px" id="btnEntrar">Entrar</button>
     <small id="loginError" style="color:var(--rojo)"></small>
-    <small>Demostración: PIN <b>1234</b></small>
   </form>
 </div>
 
@@ -222,13 +221,35 @@ let vista = "resumen", filtroPed = "activos", buscaPed = "", buscaInv = "", solo
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("ver");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("ver"),2200)}
 
 /* ---------- acceso ---------- */
-function entrar(){ $("#login").hidden = true; $("#app").hidden = false; pintar(); }
-$("#formLogin").onsubmit = e => {
+let conocidos = null; // pedidos ya vistos, para avisar de los nuevos
+function entrar(){ $("#login").hidden = true; $("#app").hidden = false; conocidos = new Set(db().pedidos.map(p=>p.id)); pintar(); }
+$("#formLogin").onsubmit = async e => {
   e.preventDefault();
-  if($("#pin").value === db().ajustes.pin){ try{sessionStorage.setItem("tiska-panel","ok")}catch(e){} entrar(); }
-  else { $("#loginError").textContent = "PIN incorrecto"; $("#pin").value = ""; }
+  const b = $("#btnEntrar"); b.disabled = true; $("#loginError").textContent = "";
+  const r = await TISKA.entrar($("#pin").value);
+  if(r.ok){ const d = await TISKA.cargarAdmin(); b.disabled = false; if(d.ok) entrar(); else $("#loginError").textContent = d.error || "No se pudo cargar"; }
+  else { b.disabled = false; $("#loginError").textContent = r.error || "Contraseña incorrecta"; $("#pin").value = ""; }
 };
-$("#salir").onclick = () => { try{sessionStorage.removeItem("tiska-panel")}catch(e){} location.reload(); };
+$("#salir").onclick = async () => { await TISKA.salir(); location.reload(); };
+// Revisa si llegaron pedidos nuevos cada 30 segundos
+async function revisar(){
+  if($("#app").hidden || document.hidden) return;
+  const r = await TISKA.cargarAdmin();
+  if(r.estado === 401){ location.reload(); return; }
+  if(!r.ok || !conocidos) return;
+  const nuevos = db().pedidos.filter(p => !conocidos.has(p.id) && p.canal === "web");
+  db().pedidos.forEach(p => conocidos.add(p.id));
+  if(nuevos.length){ toast(nuevos.length === 1 ? `🛍️ Nuevo pedido #${nuevos[0].id} de ${nuevos[0].cliente.nombre}` : `🛍️ ${nuevos.length} pedidos nuevos`); }
+}
+setInterval(revisar, 30000);
+document.addEventListener("visibilitychange", revisar);
+async function hacer(promesa, ok){
+  const r = await promesa;
+  if(r.ok){ if(ok) toast(ok); pintar(); }
+  else if(r.estado === 401){ toast("Tu sesión terminó, vuelve a entrar"); setTimeout(()=>location.reload(), 1200); }
+  else { toast(r.error || "No se pudo guardar"); pintar(); }
+  return r;
+}
 
 /* ---------- menú ---------- */
 const TABS = [
@@ -237,6 +258,7 @@ const TABS = [
 ];
 function pintarTabs(){
   const pend = db().pedidos.filter(p=>p.estado==="pendiente").length;
+  document.title = pend ? `(${pend}) Panel Tiska` : "Panel Tiska";
   const bajo = TISKA.productosTienda().filter(p=>p.stock!==null && p.stock<=db().ajustes.stockBajo).length;
   const may = db().solicitudes.filter(s=>!s.atendida).length;
   const bad = {pedidos:pend, inventario:bajo, mayoristas:may};
@@ -246,7 +268,7 @@ function pintar(){ pintarTabs(); VISTAS[vista](); }
 document.addEventListener("click", e => { const t = e.target.closest("[data-tab]"); if(t){ vista = t.dataset.tab; pintar(); scrollTo(0,0); } });
 TISKA.alCambiar(() => { if(!$("#app").hidden && !$("#velo").classList.contains("ver")) pintar(); });
 
-const aviso = `<div class="demo">Modo demostración: los datos se guardan en este navegador. Al activar la tienda en línea se conectan a una base de datos para recibir los pedidos desde cualquier celular.</div>`;
+const aviso = "";
 
 /* ---------- cálculos ---------- */
 function ganancia(p){ return p.total - p.items.reduce((s,it)=>s+(it.costo||0)*it.cant,0); }
@@ -325,7 +347,7 @@ function vPedidos(){
             </div>
           </div>
         </div>
-      </details>`).join("") || `<div class="caja"><p class="vacio">No hay pedidos aquí todavía.<br>Haz una compra de prueba en la tienda y aparecerá en este lugar.</p></div>`}`;
+      </details>`).join("") || `<div class="caja"><p class="vacio">No hay pedidos aquí todavía.<br>Los pedidos de la tienda en línea aparecen aquí solos.</p></div>`}`;
   $("#bp").oninput = e => { buscaPed = e.target.value; const pos=e.target.selectionStart; vPedidos(); const n=$("#bp"); n.focus(); n.setSelectionRange(pos,pos); };
   $("#csvPed").onclick = () => csv("pedidos-tiska.csv", [["Pedido","Fecha","Canal","Cliente","Teléfono","Entrega","Dirección","Pago","Productos","Subtotal","Descuento","Total","Estado"],
     ...db().pedidos.map(p=>[p.id,new Date(p.fecha).toLocaleString("es-PA"),p.canal,p.cliente.nombre||"",p.cliente.telefono||"",TISKA.ENTREGAS[p.entrega.tipo]||"",p.entrega.direccion||"",TISKA.PAGOS[p.pago]||p.pago,p.items.map(i=>i.cant+" x "+i.nombre).join(" | "),p.sub,p.desc,p.total,p.estado])]);
@@ -334,7 +356,8 @@ document.addEventListener("click", e => { const f = e.target.closest("[data-fp]"
 document.addEventListener("change", e => {
   const s = e.target.closest("[data-estado]"); if(!s) return;
   if(s.value==="cancelado" && !confirm(`¿Cancelar el pedido #${s.dataset.estado}? Las piezas vuelven al inventario.`)){ vPedidos(); return; }
-  if(TISKA.cambiarEstado(s.dataset.estado, s.value)){ toast(`Pedido #${s.dataset.estado}: ${s.value}`); pintar(); }
+  s.disabled = true;
+  hacer(TISKA.cambiarEstado(+s.dataset.estado, s.value), `Pedido #${s.dataset.estado}: ${s.value}`);
 });
 document.addEventListener("click", e => { const r = e.target.closest("[data-recibo]"); if(r) recibo(db().pedidos.find(p=>p.id==r.dataset.recibo)); });
 
@@ -375,9 +398,11 @@ function vVender(){
     </div>`;
   $("#bpos").oninput = e => { buscaPos = e.target.value; const pos=e.target.selectionStart; vVender(); const n=$("#bpos"); n.focus(); n.setSelectionRange(pos,pos); };
   const v = $("#vaciar"); if(v) v.onclick = () => { ticket = {}; vVender(); };
-  $("#cobrar").onclick = () => {
-    const r = TISKA.crearPedido({items, canal:"tienda", pago:$("#posPago").value, cliente:{nombre:$("#posNom").value.trim(), telefono:$("#posTel").value.trim()}, entrega:{tipo:"retiro"}});
-    if(!r.ok){ toast(r.error); return; }
+  $("#cobrar").onclick = async () => {
+    const b = $("#cobrar"); b.disabled = true; b.textContent = "Cobrando…";
+    const r = await TISKA.crearPedido({items, canal:"tienda", pago:$("#posPago").value, cliente:{nombre:$("#posNom").value.trim(), telefono:$("#posTel").value.trim()}, entrega:{tipo:"retiro"}});
+    if(!r.ok){ toast(r.error || "No se pudo registrar la venta"); vVender(); return; }
+    conocidos && conocidos.add(r.pedido.id);
     ticket = {}; pintar(); toast(`Venta #${r.pedido.id} registrada`); recibo(r.pedido);
   };
 }
@@ -413,14 +438,14 @@ function vInventario(){
     ...db().productos.filter(p=>!p.borrado && !TISKA.esGift(p)).map(p=>[p.id,p.nombre,p.cat,p.precio,p.costo,p.stock,p.activo?"Sí":"No"])]);
 }
 document.addEventListener("click", e => {
-  const a = e.target.closest("[data-aj]"); if(a){ TISKA.ajustarStock(a.dataset.aj, +a.dataset.d, +a.dataset.d>0?"Ajuste (+)":"Ajuste (−)"); pintar(); }
+  const a = e.target.closest("[data-aj]"); if(a){ a.disabled = true; hacer(TISKA.ajustarStock(+a.dataset.aj, +a.dataset.d, +a.dataset.d>0?"Ajuste (+)":"Ajuste (−)")); }
   const en = e.target.closest("[data-entrada]"); if(en) entrada(TISKA.producto(en.dataset.entrada));
   const ed = e.target.closest("[data-editar]"); if(ed) editar(TISKA.producto(ed.dataset.editar));
   if(e.target.closest("[data-cerrar]")) cerrarVentana();
 });
 document.addEventListener("change", e => {
   const c = e.target.closest("[data-activo]"); if(!c) return;
-  TISKA.guardarProducto({id:+c.dataset.activo, activo:c.checked}); toast(c.checked?"Visible en la tienda":"Oculto de la tienda"); pintar();
+  hacer(TISKA.guardarProducto({id:+c.dataset.activo, activo:c.checked}), c.checked?"Visible en la tienda":"Oculto de la tienda");
 });
 
 function entrada(p){
@@ -429,7 +454,7 @@ function entrada(p){
     <label class="campo">Nota (opcional)<input name="nota" placeholder="Proveedor, factura…"></label>
     <div class="acc"><button class="btn btn-v">Sumar al inventario</button><button type="button" class="btn btn-l" data-cerrar>Cancelar</button></div></form>`);
   $("#fEnt").onsubmit = ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
-    TISKA.ajustarStock(p.id, Math.max(1, parseInt(d.cant)||0), "Entrada de mercancía" + (d.nota?` (${d.nota})`:"")); cerrarVentana(); toast("Inventario actualizado"); pintar(); };
+    cerrarVentana(); hacer(TISKA.ajustarStock(p.id, Math.max(1, parseInt(d.cant)||0), "Entrada de mercancía" + (d.nota?` (${d.nota})`:"")), "Inventario actualizado"); };
 }
 
 function editar(p){
@@ -452,19 +477,22 @@ function editar(p){
       ${n?"":`<button type="button" class="btn btn-r" id="borrar" style="margin-left:auto">Eliminar</button>`}</div>
     </form>`);
   $("#fFoto").onchange = ev => { const f = ev.target.files[0]; if(!f) return; achicar(f, 700).then(u => { img = u; $("#prev").innerHTML = `<img src="${u}" alt="">`; }); };
-  $("#fProd").onsubmit = ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+  $("#fProd").onsubmit = async ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+    const bg = ev.target.querySelector(".btn-v"); bg.disabled = true; bg.textContent = "Guardando…";
     const datos = {nombre:d.nombre.trim(), cat:d.cat, tag:d.tag.trim(), det:d.det.trim(), precio:+d.precio||0, costo:+d.costo||0, stock:Math.max(0,parseInt(d.stock)||0), col:!!d.col, activo:!!d.activo, img};
     if(!n) datos.id = p.id;
-    if(TISKA.guardarProducto(datos)){ cerrarVentana(); toast(n?"Producto creado":"Cambios guardados"); pintar(); }
-    else toast("No hay espacio: usa una foto más pequeña");
+    if(img === p.img) delete datos.img; // la foto no cambió
+    const r = await TISKA.guardarProducto(datos);
+    if(r.ok){ cerrarVentana(); toast(n?"Producto creado":"Cambios guardados"); pintar(); }
+    else { bg.disabled = false; bg.textContent = "Guardar"; toast(r.estado === 401 ? "Tu sesión terminó, vuelve a entrar" : (r.error || "No se pudo guardar")); }
   };
-  const b = $("#borrar"); if(b) b.onclick = () => { if(confirm(`¿Eliminar "${p.nombre}" de la tienda?`)){ TISKA.borrarProducto(p.id); cerrarVentana(); toast("Producto eliminado"); pintar(); } };
+  const b = $("#borrar"); if(b) b.onclick = () => { if(confirm(`¿Eliminar "${p.nombre}" de la tienda?`)){ cerrarVentana(); hacer(TISKA.borrarProducto(p.id), "Producto eliminado"); } };
 }
 function achicar(file, max){
   return new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
     const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement("canvas");
     c.width = Math.round(im.width*k); c.height = Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-    res(c.toDataURL("image/jpeg", .82)); }; im.src = r.result; }; r.readAsDataURL(file); });
+    res(c.toDataURL("image/jpeg", .8)); }; im.src = r.result; }; r.readAsDataURL(file); });
 }
 
 /* ---------- MOVIMIENTOS ---------- */
@@ -483,9 +511,9 @@ function vMayoristas(){
     ${s.map((x,i)=>`<div class="caja" style="margin-bottom:10px;${x.atendida?"opacity:.6":""}"><div class="fila" style="border:0;padding:0;flex-wrap:wrap">
       <div class="t"><b>${esc(x.nombre)} · ${esc(x.lugar)}</b><small>${fecha(x.fecha)} · Interés: ${esc(x.interes)} · ${esc(x.telefono)}</small></div>
       <a class="btn btn-l" target="_blank" rel="noopener" href="https://wa.me/507${esc(String(x.telefono).replace(/\D/g,"").slice(-8))}?text=${encodeURIComponent(`Hola ${x.nombre}, te escribimos de Tiska con la lista de precios al por mayor ✨`)}">Escribir</a>
-      <label class="check"><input type="checkbox" data-sol="${i}" ${x.atendida?"checked":""}> Atendida</label></div></div>`).join("")||`<div class="caja"><p class="vacio">Todavía no hay solicitudes</p></div>`}`;
+      <label class="check"><input type="checkbox" data-sol="${x.id}" ${x.atendida?"checked":""}> Atendida</label></div></div>`).join("")||`<div class="caja"><p class="vacio">Todavía no hay solicitudes</p></div>`}`;
 }
-document.addEventListener("change", e => { const c = e.target.closest("[data-sol]"); if(c){ db().solicitudes[c.dataset.sol].atendida = c.checked; TISKA.guardar(); pintar(); } });
+document.addEventListener("change", e => { const c = e.target.closest("[data-sol]"); if(c){ hacer(TISKA.marcarSolicitud(+c.dataset.sol, c.checked)); } });
 
 /* ---------- AJUSTES ---------- */
 function vAjustes(){
@@ -494,21 +522,17 @@ function vAjustes(){
     <div class="rejilla">
       <form class="caja" id="fAj"><h2>Tienda</h2>
         <label class="campo">Avisar cuando queden (piezas o menos)<input name="stockBajo" type="number" min="0" value="${a.stockBajo}"></label>
-        <label class="campo">PIN del panel<input name="pin" inputmode="numeric" minlength="4" maxlength="8" value="${esc(a.pin)}"></label>
         <div class="acc"><button class="btn btn-v">Guardar</button></div></form>
       <div class="caja"><h2>Datos</h2>
         <p style="color:var(--gris);font-size:14px">Descarga tus ventas e inventario para abrirlos en Excel.</p>
         <div class="acc"><button class="btn btn-l" id="aPed">⇩ Ventas y pedidos</button><button class="btn btn-l" id="aInv">⇩ Inventario</button></div>
-        <h2 style="margin-top:22px">Demostración</h2>
-        <p style="color:var(--gris);font-size:14px">Borra pedidos y movimientos y vuelve a los productos de ejemplo.</p>
-        <div class="acc"><button class="btn btn-r" id="reiniciar">Reiniciar datos de prueba</button></div></div>
+        <h2 style="margin-top:22px">Contraseña del panel</h2>
+        <p style="color:var(--gris);font-size:14px">Se cambia en Cloudflare: proyecto <b>tiska-joyas</b> → Configuración → Variables y secretos → <b>ADMIN_CLAVE</b>. Al cambiarla, vuelve a publicar el sitio.</p></div>
     </div>`;
   $("#fAj").onsubmit = ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
-    if(String(d.pin).length < 4){ toast("El PIN debe tener al menos 4 números"); return; }
-    a.stockBajo = Math.max(0, parseInt(d.stockBajo)||0); a.pin = String(d.pin); TISKA.guardar(); toast("Ajustes guardados"); pintar(); };
+    hacer(TISKA.guardarAjustes({stockBajo:Math.max(0, parseInt(d.stockBajo)||0)}), "Ajustes guardados"); };
   $("#aPed").onclick = () => { vista="pedidos"; pintar(); $("#csvPed").click(); };
   $("#aInv").onclick = () => { vista="inventario"; pintar(); $("#csvInv").click(); };
-  $("#reiniciar").onclick = () => { if(confirm("¿Borrar todos los pedidos y movimientos de prueba?")){ TISKA.reiniciar(); toast("Datos reiniciados"); pintar(); } };
 }
 
 /* ---------- utilidades ---------- */
@@ -523,7 +547,8 @@ function csv(nombre, filas){
 }
 
 const VISTAS = {resumen:vResumen, pedidos:vPedidos, vender:vVender, inventario:vInventario, movimientos:vMovimientos, mayoristas:vMayoristas, ajustes:vAjustes};
-try{ if(sessionStorage.getItem("tiska-panel") === "ok") entrar(); }catch(e){}
+// Si ya hay sesión abierta, entra directo
+TISKA.cargarAdmin().then(r => { if(r.ok) entrar(); else $("#pin").focus(); });
 </script>
 </body>
 </html>
